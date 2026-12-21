@@ -1,0 +1,30 @@
+---
+interface Props {
+  id: string;
+  heading: string;
+  headingLevel?: 'h1' | 'h2';
+  className?: string;
+}
+
+const { id, heading, headingLevel = 'h2', className = '' } = Astro.props;
+const headingClass =
+  'font-serif text-4xl font-normal tracking-tight text-ink md:text-5xl';
+---
+
+<section
+  id={id}
+  class:list={[
+    'flex min-h-[70vh] scroll-mt-16 items-center px-6 py-24 md:px-10',
+    className,
+  ]}
+>
+  <div class="mx-auto w-full max-w-5xl">
+    {
+      headingLevel === 'h1' ? (
+        <h1 class={headingClass}>{heading}</h1>
+      ) : (
+        <h2 class={headingClass}>{heading}</h2>
+      )
+    }
+  </div>
+</section>

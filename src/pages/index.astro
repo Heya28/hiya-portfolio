@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaceholderSection from '../components/PlaceholderSection.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout>
+  <main id="top">
+    <PlaceholderSection
+      id="about"
+      heading={site.headings.about}
+      headingLevel="h1"
+      className="bg-paper"
+    />
+    <PlaceholderSection
+      id="work"
+      heading={site.headings.work}
+      className="bg-paper-work"
+    />
+    <PlaceholderSection
+      id="projects"
+      heading={site.headings.projects}
+      className="bg-paper"
+    />
+    <PlaceholderSection
+      id="writing"
+      heading={site.headings.writing}
+      className="bg-paper-writing"
+    />
+    <PlaceholderSection
+      id="contact"
+      heading={site.headings.contact}
+      className="bg-paper"
+    />
+  </main>
+</BaseLayout>

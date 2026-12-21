@@ -10,7 +10,7 @@ Calm, warm, literary editorial. Paper-like, lots of whitespace, hairline divider
 - Backgrounds: #FAF7F2 (about, projects, contact), #F0ECE3 (work), #ECE5D8 (writing)
 - Ink #24221F, sage italic accent #4E6151, terracotta accent #A96248 (active nav underline, links)
 - Hairlines: rgba(36,34,31,0.12)
-- Fonts: Newsreader (headings), Plus Jakarta Sans (body), a monospace only for dates and tags
+- Fonts: Newsreader (headings), Plus Jakarta Sans (body), IBM Plex Mono (only for dates and tags)
 
 ## Navigation
 Sticky top bar. Left: "hiya trehan" (lowercase serif). Right: About, Work, Projects, Writing, Contact. The current section gets a terracotta underline.

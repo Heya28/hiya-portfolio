@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme static {
+  --color-paper: #faf7f2;
+  --color-paper-work: #f0ece3;
+  --color-paper-writing: #ece5d8;
+
+  --color-ink: #24221f;
+  --color-sage: #4e6151;
+  --color-terracotta: #a96248;
+  --color-hairline: rgba(36, 34, 31, 0.12);
+
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
