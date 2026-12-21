@@ -17,6 +17,12 @@ export const site = {
     writing: 'Writing...',
     contact: "Let's connect",
   },
+  work: {
+    openHint: 'Open details',
+    closeLabel: 'Close',
+    fullscreenLabel: 'Full screen',
+    exitFullscreenLabel: 'Exit full screen',
+  },
   about: {
     subtitle: 'Junior @IGDTUW',
     intro:

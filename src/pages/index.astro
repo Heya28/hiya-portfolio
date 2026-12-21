@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import About from '../components/About.astro';
+import Work from '../components/Work.astro';
 import PlaceholderSection from '../components/PlaceholderSection.astro';
 import { site } from '../data/site';
 ---
@@ -8,11 +9,7 @@ import { site } from '../data/site';
 <BaseLayout>
   <main id="top">
     <About />
-    <PlaceholderSection
-      id="work"
-      heading={site.headings.work}
-      className="bg-paper-work"
-    />
+    <Work />
     <PlaceholderSection
       id="projects"
       heading={site.headings.projects}

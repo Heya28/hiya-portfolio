@@ -1,0 +1,231 @@
+---
+import { site } from '../data/site';
+import { experience } from '../data/experience';
+
+const { work: workUi, headings } = site;
+const headingClass =
+  'font-serif text-4xl font-normal tracking-tight text-ink md:text-5xl';
+const actionButtonClass =
+  'rounded-sm border border-hairline px-3 py-1.5 font-sans text-xs text-ink/75 hover:border-terracotta hover:text-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta';
+---
+
+<section
+  id="work"
+  aria-labelledby="work-heading"
+  class="scroll-mt-16 bg-paper-work px-6 py-24 md:px-10"
+>
+  <div class="mx-auto w-full max-w-5xl">
+    <h2 id="work-heading" class={headingClass}>{headings.work}</h2>
+
+    <ul
+      class="mt-10 divide-y divide-hairline border-y border-hairline font-sans"
+    >
+      {
+        experience.map((entry) => {
+          const dialogId = `work-dialog-${entry.id}`;
+          return (
+            <li>
+              <button
+                type="button"
+                data-work-row
+                data-dialog-id={dialogId}
+                aria-haspopup="dialog"
+                aria-controls={dialogId}
+                class="group flex w-full flex-col gap-2 py-6 text-left hover:text-terracotta focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta md:flex-row md:items-baseline md:justify-between md:gap-8"
+              >
+                <span class="flex min-w-0 flex-col gap-1 md:flex-row md:items-baseline md:gap-4">
+                  <span class="font-serif text-2xl tracking-tight text-ink group-hover:text-terracotta group-focus-visible:text-terracotta md:text-[1.75rem]">
+                    {entry.title}
+                  </span>
+                  <span class="text-sm text-ink/65 group-hover:text-terracotta group-focus-visible:text-terracotta">
+                    {entry.organization}
+                  </span>
+                </span>
+                <span class="flex items-baseline justify-between gap-4 md:justify-end">
+                  <span class="font-mono text-xs text-ink/55 group-hover:text-terracotta group-focus-visible:text-terracotta">
+                    {entry.dates}
+                  </span>
+                </span>
+                <span class="sr-only">{workUi.openHint}</span>
+              </button>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+
+  {
+    experience.map((entry) => {
+      const dialogId = `work-dialog-${entry.id}`;
+      const titleId = `${dialogId}-title`;
+      return (
+        <dialog
+          id={dialogId}
+          aria-labelledby={titleId}
+          data-work-dialog
+          class="m-auto h-[85dvh] w-[calc(100vw-2rem)] max-w-none overflow-hidden rounded-sm border border-hairline bg-paper p-0 text-ink backdrop:bg-ink/25 md:h-[75vh] md:w-[75vw] data-[fullscreen=true]:m-0 data-[fullscreen=true]:h-[100dvh] data-[fullscreen=true]:w-screen data-[fullscreen=true]:max-h-none data-[fullscreen=true]:max-w-none"
+        >
+          <div class="flex h-full flex-col">
+            <header class="flex items-start justify-between gap-4 border-b border-hairline px-6 py-5 md:px-8">
+              <div class="min-w-0">
+                <h3
+                  id={titleId}
+                  class="font-serif text-2xl font-normal tracking-tight text-ink md:text-3xl"
+                >
+                  {entry.title}
+                </h3>
+                <p class="mt-1 font-sans text-sm text-ink/65">
+                  {entry.organization}
+                </p>
+              </div>
+              <div class="flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  data-work-fullscreen
+                  aria-pressed="false"
+                  data-label-full={workUi.fullscreenLabel}
+                  data-label-exit={workUi.exitFullscreenLabel}
+                  class={actionButtonClass}
+                >
+                  {workUi.fullscreenLabel}
+                </button>
+                <button
+                  type="button"
+                  data-work-close
+                  class={actionButtonClass}
+                >
+                  {workUi.closeLabel}
+                </button>
+              </div>
+            </header>
+
+            <div class="min-h-0 flex-1 overflow-y-auto px-6 py-6 md:px-8">
+              <p class="font-mono text-xs text-ink/55">{entry.dates}</p>
+              <p class="mt-4 max-w-[68ch] text-base leading-7 text-ink/85">
+                {entry.summary}
+              </p>
+              {entry.details.map((paragraph) => (
+                <p class="mt-4 max-w-[68ch] text-base leading-7 text-ink/85">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </div>
+        </dialog>
+      );
+    })
+  }
+</section>
+
+<script>
+  const rows = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-work-row]'),
+  );
+  const dialogs = Array.from(
+    document.querySelectorAll<HTMLDialogElement>('[data-work-dialog]'),
+  );
+  const focusableSelector =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  let lastTrigger: HTMLElement | null = null;
+
+  const setScrollLock = (locked: boolean) => {
+    document.documentElement.classList.toggle('overflow-hidden', locked);
+  };
+
+  const setFullscreen = (dialog: HTMLDialogElement, on: boolean) => {
+    const toggle = dialog.querySelector<HTMLButtonElement>(
+      '[data-work-fullscreen]',
+    );
+    if (on) {
+      dialog.dataset.fullscreen = 'true';
+    } else {
+      delete dialog.dataset.fullscreen;
+    }
+    if (!toggle) return;
+    toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    toggle.textContent = on
+      ? (toggle.dataset.labelExit ?? '')
+      : (toggle.dataset.labelFull ?? '');
+  };
+
+  for (const row of rows) {
+    row.addEventListener('click', () => {
+      const id = row.dataset.dialogId;
+      if (!id) return;
+      const dialog = document.getElementById(id);
+      if (!(dialog instanceof HTMLDialogElement)) return;
+
+      lastTrigger = row;
+      setFullscreen(dialog, false);
+      dialog.showModal();
+      setScrollLock(true);
+      dialog.querySelector<HTMLButtonElement>('[data-work-close]')?.focus();
+    });
+  }
+
+  for (const dialog of dialogs) {
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('close', () => {
+      setFullscreen(dialog, false);
+      setScrollLock(false);
+      lastTrigger?.focus();
+      lastTrigger = null;
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+      const focusables = Array.from(
+        dialog.querySelectorAll<HTMLElement>(focusableSelector),
+      );
+      if (focusables.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    dialog
+      .querySelector('[data-work-fullscreen]')
+      ?.addEventListener('click', () => {
+        setFullscreen(dialog, dialog.dataset.fullscreen !== 'true');
+      });
+
+    dialog
+      .querySelector('[data-work-close]')
+      ?.addEventListener('click', () => dialog.close());
+  }
+</script>
+
+<style>
+  dialog[open] {
+    animation: work-fade 180ms ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    dialog[open] {
+      animation: none;
+    }
+  }
+
+  @keyframes work-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+</style>
