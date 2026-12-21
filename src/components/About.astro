@@ -27,7 +27,7 @@ const { about, headings } = site;
       </p>
 
       <div
-        class="mt-8 flex flex-col gap-6 md:flex-row md:items-center md:gap-8"
+        class="mt-5 flex flex-col gap-6 md:flex-row md:items-center md:gap-8"
       >
         <p class="max-w-2xl text-base leading-7 text-ink/85 md:flex-1 md:leading-8">
           {about.intro}
@@ -43,7 +43,7 @@ const { about, headings } = site;
 
       <ul
         aria-label={about.linksLabel}
-        class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-sans text-[0.95rem]"
+        class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 font-sans text-[0.95rem]"
       >
         {
           about.links.map((link) => (
@@ -63,41 +63,43 @@ const { about, headings } = site;
     </div>
 
     <figure
-      class="order-first flex w-32 flex-col items-end gap-1 justify-self-end md:order-none md:w-full"
+      class="order-first flex w-28 flex-col items-end gap-1 justify-self-end md:order-none md:w-full"
     >
       <svg
         viewBox="0 0 160 180"
-        class="h-auto w-full max-w-48 text-sage"
+        class="h-auto w-full max-w-28 text-sage md:max-w-32"
         aria-hidden="true"
         focusable="false"
       >
         <g
-          transform="rotate(-22 80 90)"
+          transform="rotate(-18 80 90)"
           fill="none"
           stroke="currentColor"
           stroke-linecap="round"
           stroke-linejoin="round"
         >
           <path
-            d="M80 176 C80 162 80 148 80 136"
-            stroke-width="2"
-            stroke-opacity="0.45"
+            d="M80 174 C80 160 80 148 80 132"
+            stroke-width="1.6"
+            stroke-opacity="0.24"
           ></path>
           <path
-            d="M80 136 C62 128 32 108 22 82 C12 56 30 28 56 22 C68 19 75 30 77 46 L80 60 L83 46 C85 30 92 19 104 22 C130 28 148 56 138 82 C128 108 98 128 80 136 Z"
+            d="M80 134 C66 124 36 108 18 72 C12 58 24 40 44 32 C58 26 72 30 77 43 L80 51 L83 43 C88 30 102 26 116 32 C136 40 148 58 142 72 C124 108 94 124 80 134 Z"
             fill="currentColor"
-            fill-opacity="0.16"
-            stroke-width="1.5"
-            stroke-opacity="0.45"
+            fill-opacity="0.12"
+            stroke-width="1.2"
+            stroke-opacity="0.22"
           ></path>
-          <g stroke-width="1" stroke-opacity="0.3">
-            <path d="M80 136 C72 110 58 74 50 38"></path>
-            <path d="M80 136 C74 104 68 74 66 32"></path>
-            <path d="M80 136 L80 62"></path>
-            <path d="M80 136 C86 104 92 74 94 32"></path>
-            <path d="M80 136 C88 110 102 74 110 38"></path>
-            <path d="M80 136 C66 126 48 106 36 82"></path>
-            <path d="M80 136 C94 126 112 106 124 82"></path>
+          <g stroke-width="0.85" stroke-opacity="0.17">
+            <path d="M80 132 C68 122 42 104 24 74"></path>
+            <path d="M80 132 C66 112 48 76 42 36"></path>
+            <path d="M80 132 C72 108 60 70 58 32"></path>
+            <path d="M80 132 C76 110 72 76 72 38"></path>
+            <path d="M80 132 L80 48"></path>
+            <path d="M80 132 C84 110 88 76 88 38"></path>
+            <path d="M80 132 C88 108 100 70 102 32"></path>
+            <path d="M80 132 C94 112 112 76 118 36"></path>
+            <path d="M80 132 C92 122 118 104 136 74"></path>
           </g>
         </g>
       </svg>
