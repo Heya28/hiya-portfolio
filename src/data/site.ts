@@ -13,15 +13,15 @@ export const site = {
   headings: {
     about: 'About Me',
     work: 'Research & Experience',
-    projects: 'Selected Systems & Products',
-    writing: 'Essays & field notes',
-    contact: 'Friends?',
+    projects: 'My Projects',
+    writing: 'Writing...',
+    contact: "Let's connect",
   },
   about: {
-    subtitle: '[Placeholder subtitle — replace with your own short line.]',
+    subtitle: 'Junior @IGDTUW',
     intro:
-      '[Placeholder intro paragraph — replace with a short introduction about yourself, your studies, what you are working on, and what you are curious about.]',
-    leafCaption: 'resilience, slow steady growth',
+      'Hi! I am Hiya, a third-year B.Tech-IT student at Indira Gandhi Delhi Technical University for Women about yourself.',
+    leafCaption: '',
     linksLabel: 'Links',
     links: [
       {
@@ -31,12 +31,7 @@ export const site = {
       },
       {
         label: 'LinkedIn',
-        href: 'https://www.linkedin.com/in/REPLACE_WITH_LINKEDIN_HANDLE',
-        external: true,
-      },
-      {
-        label: 'LeetCode',
-        href: 'https://leetcode.com/u/REPLACE_WITH_LEETCODE_HANDLE',
+        href: 'https://www.linkedin.com/in/hiya-trehan-2127a4317/',
         external: true,
       },
       {
