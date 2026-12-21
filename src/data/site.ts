@@ -26,7 +26,7 @@ export const site = {
   about: {
     subtitle: 'Junior @IGDTUW',
     intro:
-      'Hi! I am Hiya, a third-year B.Tech-IT student at Indira Gandhi Delhi Technical University for Women about yourself.',
+      'Hi! I am Hiya, a third-year B.Tech-IT student at Indira Gandhi Delhi Technical University for Women.',
     leafCaption: '',
     linksLabel: 'Links',
     links: [
