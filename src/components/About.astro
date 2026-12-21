@@ -1,0 +1,111 @@
+---
+import { site } from '../data/site';
+
+const { about, headings } = site;
+---
+
+<section
+  id="about"
+  aria-labelledby="about-heading"
+  class="flex min-h-[70vh] scroll-mt-16 items-center overflow-hidden bg-paper px-6 py-24 md:px-10"
+>
+  <div
+    class="mx-auto grid w-full max-w-5xl grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-[minmax(0,1fr)_11rem] lg:grid-cols-[minmax(0,1fr)_13rem]"
+  >
+    <div class="min-w-0">
+      <h1
+        id="about-heading"
+        class="font-serif text-5xl font-normal leading-[1.05] tracking-tight text-ink md:text-6xl"
+      >
+        {headings.about}
+      </h1>
+
+      <p
+        class="mt-4 max-w-2xl font-serif text-xl italic leading-snug text-sage md:text-2xl"
+      >
+        {about.subtitle}
+      </p>
+
+      <div
+        class="mt-8 flex flex-col gap-6 md:flex-row md:items-center md:gap-8"
+      >
+        <p class="max-w-2xl text-base leading-7 text-ink/85 md:flex-1 md:leading-8">
+          {about.intro}
+        </p>
+
+        <div
+          id="stick-figure-slot"
+          data-stick-figure-slot
+          class="min-h-36 w-full shrink-0 md:h-44 md:min-h-0 md:w-32 lg:w-36"
+        >
+        </div>
+      </div>
+
+      <ul
+        aria-label={about.linksLabel}
+        class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-sans text-[0.95rem]"
+      >
+        {
+          about.links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+                class="text-ink/75 underline decoration-hairline underline-offset-[6px] transition-colors hover:text-terracotta hover:decoration-terracotta focus-visible:text-terracotta focus-visible:decoration-terracotta focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <figure
+      class="order-first flex w-32 flex-col items-end gap-1 justify-self-end md:order-none md:w-full"
+    >
+      <svg
+        viewBox="0 0 160 180"
+        class="h-auto w-full max-w-48 text-sage"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <g
+          transform="rotate(-22 80 90)"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M80 176 C80 162 80 148 80 136"
+            stroke-width="2"
+            stroke-opacity="0.45"
+          ></path>
+          <path
+            d="M80 136 C62 128 32 108 22 82 C12 56 30 28 56 22 C68 19 75 30 77 46 L80 60 L83 46 C85 30 92 19 104 22 C130 28 148 56 138 82 C128 108 98 128 80 136 Z"
+            fill="currentColor"
+            fill-opacity="0.16"
+            stroke-width="1.5"
+            stroke-opacity="0.45"
+          ></path>
+          <g stroke-width="1" stroke-opacity="0.3">
+            <path d="M80 136 C72 110 58 74 50 38"></path>
+            <path d="M80 136 C74 104 68 74 66 32"></path>
+            <path d="M80 136 L80 62"></path>
+            <path d="M80 136 C86 104 92 74 94 32"></path>
+            <path d="M80 136 C88 110 102 74 110 38"></path>
+            <path d="M80 136 C66 126 48 106 36 82"></path>
+            <path d="M80 136 C94 126 112 106 124 82"></path>
+          </g>
+        </g>
+      </svg>
+      <figcaption
+        class="text-right font-serif text-sm italic leading-snug text-ink/50"
+      >
+        {about.leafCaption}
+      </figcaption>
+    </figure>
+  </div>
+</section>

@@ -1,17 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import About from '../components/About.astro';
 import PlaceholderSection from '../components/PlaceholderSection.astro';
 import { site } from '../data/site';
 ---
 
 <BaseLayout>
   <main id="top">
-    <PlaceholderSection
-      id="about"
-      heading={site.headings.about}
-      headingLevel="h1"
-      className="bg-paper"
-    />
+    <About />
     <PlaceholderSection
       id="work"
       heading={site.headings.work}
