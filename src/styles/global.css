@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+:root {
+  --nav-h: 4rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+}
+
 @theme static {
   --color-paper: #faf7f2;
   --color-paper-work: #f0ece3;
