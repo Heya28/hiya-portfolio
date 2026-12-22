@@ -15,8 +15,28 @@ export const site = {
     work: 'Research & Experience',
     projects: 'My Projects',
     writing: 'Writing...',
-    contact: "Let's connect",
+    contact: 'Say hello',
   },
+  links: [
+    {
+      id: 'email',
+      label: 'Email',
+      href: 'mailto:hiyatrehan@gmail.com',
+      external: false,
+    },
+    {
+      id: 'github',
+      label: 'GitHub',
+      href: 'https://github.com/Heya28',
+      external: true,
+    },
+    {
+      id: 'linkedin',
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/hiya-trehan-2127a4317/',
+      external: true,
+    },
+  ],
   work: {
     openHint: 'Open details',
     closeLabel: 'Close',
@@ -35,23 +55,9 @@ export const site = {
     },
     intro: 'Hi! I am Hiya,',
     portraitAlt: '[Placeholder] Portrait of Hiya Trehan',
-    linksLabel: 'Links',
-    links: [
-      {
-        label: 'GitHub',
-        href: 'https://github.com/Heya28',
-        external: true,
-      },
-      {
-        label: 'LinkedIn',
-        href: 'https://www.linkedin.com/in/hiya-trehan-2127a4317/',
-        external: true,
-      },
-      {
-        label: 'Email',
-        href: 'mailto:hiyatrehan@gmail.com',
-        external: false,
-      },
-    ],
+  },
+  contact: {
+    placeholder:
+      "[Placeholder] Whether it's a project, an idea, or just a hello — I'd love to hear from you.",
   },
 } as const;
