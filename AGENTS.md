@@ -30,15 +30,11 @@ Project instructions for AI coding agents working on the Hiya Trehan portfolio.
    the next task without reporting back.
 4. **If the spec is ambiguous, ask the user instead of guessing.**
 5. **Do not add dependencies without asking the user first.** Everything the
-   spec lists (Astro, Tailwind CSS, GSAP + MotionPathPlugin, Markdown content
+   spec lists (Astro, Tailwind CSS, Markdown content
    collections, remark-math, rehype-katex) is already planned; anything else
    requires explicit approval.
 6. **Run `npm run build` before claiming a task is done.** Fix build errors
    before reporting completion. Never report success without a passing build.
-7. **Build the stick-figure animation last.** Implement and verify all other
-   sections, pages, and content first. The animated stick figure (nav → About
-   paragraph travel, wave, V-sign rest pose, speech-bubble toggle,
-   `prefers-reduced-motion` fallback, mobile placement) is the final step.
 
 ## Project shape
 
@@ -47,8 +43,7 @@ Project instructions for AI coding agents working on the Hiya Trehan portfolio.
   `/projects/[slug]` and `/writing/[slug]`.
 - Content collections from `src/content/writing/*.md`; math rendered with
   remark-math + rehype-katex.
-- Assets: `public/images/` (avatar `hiya-avatar.jpg` with SVG fallback, project
-  screenshots).
+- Assets: `public/images/`
 - Planned data files: `src/data/site.ts`, `src/data/experience.ts`,
   `src/data/projects.ts`.
 
@@ -57,6 +52,5 @@ Project instructions for AI coding agents working on the Hiya Trehan portfolio.
 - All copy lives in `src/data/*.ts` or `src/content/writing/*.md`; grep
   components for stray prose before finishing.
 - `npm run build` passes.
-- The change is small, explained, and respects the section order (stick-figure
-  animation last).
+- The change is small, explained, and respects the section order.
 - No dependencies added without approval.
