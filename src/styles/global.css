@@ -2,6 +2,13 @@
 
 :root {
   --nav-h: 4rem;
+
+  --type-display: clamp(3.5rem, 8vw, 7rem);
+  --type-subtitle: 1.5rem;
+  --type-lede: 1.25rem;
+  --type-body: 1rem;
+  --type-small: 0.875rem;
+  --type-nav: 0.8125rem;
 }
 
 html {
@@ -13,6 +20,38 @@ html {
   html {
     scroll-behavior: auto;
     scroll-snap-type: none;
+  }
+}
+
+@layer components {
+  .link-draw {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .link-draw::after {
+    position: absolute;
+    right: 0;
+    bottom: -0.25em;
+    left: 0;
+    height: 1px;
+    background-color: currentColor;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
+  }
+
+  .link-draw:hover::after,
+  .link-draw:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link-draw::after {
+      transition: none;
+    }
   }
 }
 

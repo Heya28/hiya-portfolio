@@ -1,7 +1,12 @@
 ---
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { site } from '../data/site';
 
 const { about, headings } = site;
+const hasPortrait = existsSync(
+  resolve(process.cwd(), 'public/images/hiya-portrait.jpg'),
+);
 ---
 
 <section
@@ -10,40 +15,37 @@ const { about, headings } = site;
   class="flex min-h-[calc(100dvh_-_var(--nav-h))] scroll-mt-[var(--nav-h)] snap-start items-center overflow-hidden bg-paper px-6 py-24 md:px-10"
 >
   <div
-    class="mx-auto grid w-full max-w-5xl grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-[minmax(0,1fr)_11rem] lg:grid-cols-[minmax(0,1fr)_13rem]"
+    class="mx-auto grid w-full max-w-[75rem] grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-12 md:items-start"
   >
-    <div class="min-w-0">
-      <h1
-        id="about-heading"
-        class="font-serif text-5xl font-normal leading-[1.05] tracking-tight text-ink md:text-6xl"
-      >
-        {headings.about}
-      </h1>
+    <div class="min-w-0 md:col-span-7">
+      <div class="flex flex-col gap-4">
+        <h1
+          id="about-heading"
+          class="font-serif text-[length:var(--type-display)] font-normal leading-[0.95] tracking-[-0.02em] text-ink"
+        >
+          {headings.about}
+        </h1>
+
+        <p
+          class="font-serif text-[length:var(--type-subtitle)] italic leading-snug text-sage"
+        >
+          {about.subtitle}
+        </p>
+      </div>
+
+      <hr class="mt-10 border-0 border-t border-hairline" />
 
       <p
-        class="mt-4 max-w-2xl font-serif text-xl italic leading-snug text-sage md:text-2xl"
+        class="mt-10 max-w-[34em] text-[length:var(--type-lede)] leading-[1.5] text-ink/85"
       >
-        {about.subtitle}
+        {about.intro}
       </p>
 
-      <div
-        class="mt-5 flex flex-col gap-6 md:flex-row md:items-center md:gap-8"
-      >
-        <p class="max-w-2xl text-base leading-7 text-ink/85 md:flex-1 md:leading-8">
-          {about.intro}
-        </p>
-
-        <div
-          id="stick-figure-slot"
-          data-stick-figure-slot
-          class="min-h-36 w-full shrink-0 md:h-44 md:min-h-0 md:w-32 lg:w-36"
-        >
-        </div>
-      </div>
+      <hr class="mt-10 border-0 border-t border-hairline" />
 
       <ul
         aria-label={about.linksLabel}
-        class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 font-sans text-[0.95rem]"
+        class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-sans text-[length:var(--type-small)]"
       >
         {
           about.links.map((link) => (
@@ -52,7 +54,7 @@ const { about, headings } = site;
                 href={link.href}
                 target={link.external ? '_blank' : undefined}
                 rel={link.external ? 'noopener noreferrer' : undefined}
-                class="text-ink/75 underline decoration-hairline underline-offset-[6px] transition-colors hover:text-terracotta hover:decoration-terracotta focus-visible:text-terracotta focus-visible:decoration-terracotta focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta"
+                class="link-draw text-ink/75 transition-colors hover:text-terracotta focus-visible:text-terracotta focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta"
               >
                 {link.label}
               </a>
@@ -63,51 +65,24 @@ const { about, headings } = site;
     </div>
 
     <figure
-      class="order-first flex w-28 flex-col items-end gap-1 justify-self-end md:order-none md:w-full"
+      class="w-[70%] max-w-[70%] md:col-span-4 md:col-start-9 md:w-full md:max-w-none"
     >
-      <svg
-        viewBox="0 0 160 180"
-        class="h-auto w-full max-w-28 text-sage md:max-w-32"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <g
-          transform="rotate(-18 80 90)"
-          fill="none"
-          stroke="currentColor"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path
-            d="M80 174 C80 160 80 148 80 132"
-            stroke-width="1.6"
-            stroke-opacity="0.24"
-          ></path>
-          <path
-            d="M80 134 C66 124 36 108 18 72 C12 58 24 40 44 32 C58 26 72 30 77 43 L80 51 L83 43 C88 30 102 26 116 32 C136 40 148 58 142 72 C124 108 94 124 80 134 Z"
-            fill="currentColor"
-            fill-opacity="0.12"
-            stroke-width="1.2"
-            stroke-opacity="0.22"
-          ></path>
-          <g stroke-width="0.85" stroke-opacity="0.17">
-            <path d="M80 132 C68 122 42 104 24 74"></path>
-            <path d="M80 132 C66 112 48 76 42 36"></path>
-            <path d="M80 132 C72 108 60 70 58 32"></path>
-            <path d="M80 132 C76 110 72 76 72 38"></path>
-            <path d="M80 132 L80 48"></path>
-            <path d="M80 132 C84 110 88 76 88 38"></path>
-            <path d="M80 132 C88 108 100 70 102 32"></path>
-            <path d="M80 132 C94 112 112 76 118 36"></path>
-            <path d="M80 132 C92 122 118 104 136 74"></path>
-          </g>
-        </g>
-      </svg>
-      <figcaption
-        class="text-right font-serif text-sm italic leading-snug text-ink/50"
-      >
-        {about.leafCaption}
-      </figcaption>
+      <div class="aspect-[3/4] w-full overflow-hidden bg-paper-writing">
+        {
+          hasPortrait ? (
+            <img
+              src="/images/hiya-portrait.jpg"
+              alt={about.portraitAlt}
+              class="h-full w-full object-cover"
+            />
+          ) : (
+            <div
+              class="h-full w-full bg-paper-writing"
+              aria-hidden="true"
+            />
+          )
+        }
+      </div>
     </figure>
   </div>
 </section>

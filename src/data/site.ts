@@ -27,7 +27,7 @@ export const site = {
     subtitle: 'Junior @IGDTUW',
     intro:
       'Hi! I am Hiya, a third-year B.Tech-IT student at Indira Gandhi Delhi Technical University for Women.',
-    leafCaption: '',
+    portraitAlt: '[Placeholder] Portrait of Hiya Trehan',
     linksLabel: 'Links',
     links: [
       {

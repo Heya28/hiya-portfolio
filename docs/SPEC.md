@@ -50,13 +50,13 @@ All names, numbers and claims in the mockups are PLACEHOLDERS written by another
 At most three: (1) body links get an underline that draws in on hover; (2) sections fade in gently once as they enter the viewport; (3) text selection uses the terracotta accent on paper. All must respect prefers-reduced-motion. No new dependencies. No new colors, fonts or dark mode.
 
 ## Editorial design pass (applies to the whole site)
-- Layout: 12-column grid, max width ~1200px, generous but consistent outer margins. About uses an asymmetric split: text in the left ~7 columns, portrait in the right ~4, aligned to the same baseline as the headline.
-- Type scale, strong contrast: heading in Newsreader at clamp(3.5rem, 8vw, 7rem), weight 400, line-height 0.95, letter-spacing -0.02em. Subtitle italic sage at about 1.5rem. The intro paragraph is a larger "lede" (about 1.25rem, line-height 1.5, max-width ~34em), and any further body text is smaller (1rem). Captions are small italic Newsreader (~0.875rem), muted.
-- Hairline rules: one hairline under the nav (already there), one thin rule between the heading block and the lede, and one above the links row. Rules are rgba(36,34,31,0.12), never heavier.
-- Spacing: tight inside a group, generous between groups. No more than two distinct vertical gaps in a section.
-- Links: small, with an underline that draws in on hover; no buttons, no boxes.
-- Nav: smaller text, slightly wider letter-spacing; keep the terracotta underline on the current section.
-- Restraint: no shadows, no gradients, no rounded cards, no emoji, no extra colors. Only existing palette.
+The goal is a confident magazine feel, not a polite template. Take principles from the references in docs/design/reference/ (scale contrast, density, big imagery); never copy their layouts or content.
+- Scale contrast: the About heading is huge (clamp(5rem, 16vw, 14rem)), line-height 0.85, letter-spacing -0.04em, and may be partly cropped or run edge to edge. Mix roman and italic inside the heading (for example one word in sage italic). Next to it, tiny metadata text and captions (about 0.75rem) so the size jump is dramatic.
+- Imagery leads: the portrait is large and tall, spans the full height of the section, and bleeds to the right edge of the viewport (no frame, no rounded corners). Until the photo exists, use a full-height sand block.
+- Dense grid: 12 columns, thin full-width hairline rules between groups, and a small row of real details in columns (for example where I study, what I work on, how to reach me), all text coming from site.ts.
+- One bold move per section, for example a large pull quote in Work, an ink-colored block with ivory text for Contact.
+- Keep the palette and fonts. Soft shadows are allowed only on Writing cards on hover.
+- Respect prefers-reduced-motion. No new dependencies.
 
 ## Contact details
 Email hiyatrehan@gmail.com, GitHub Heya28
