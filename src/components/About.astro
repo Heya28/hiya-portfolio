@@ -56,7 +56,9 @@ const hasPortrait = existsSync(
       <p
         class="mt-6 max-w-[34em] font-serif text-[length:var(--type-lede)] leading-[1.5] text-ink/85"
       >
-        {about.intro}
+        <div class="mt-6 max-w-[34em] space-y-4 font-serif text-[length:var(--type-lede)] leading-[1.5] text-ink/85">
+  {about.intro.map((paragraph) => <p>{paragraph}</p>)}
+</div>
       </p>
 
     </div>
