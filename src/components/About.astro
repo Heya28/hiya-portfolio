@@ -7,6 +7,49 @@ const { about, headings } = site;
 const hasPortrait = existsSync(
   resolve(process.cwd(), 'public/images/hiya-portrait.jpg'),
 );
+
+const inlineLinkClass =
+  'link-draw text-terracotta transition-colors hover:text-sage focus-visible:text-sage focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta motion-reduce:transition-none';
+
+const introMarkers = {
+  resume: {
+    href: about.resumeUrl,
+    ariaLabel: about.resumeAriaLabel,
+  },
+} as const;
+
+const parseIntro = (text: string) => {
+  const segments: (
+    | { type: 'text'; value: string }
+    | { type: 'link'; value: string; href: string; ariaLabel: string }
+  )[] = [];
+  const pattern = /\[([a-z]+)\]/g;
+  let lastIndex = 0;
+
+  for (const match of text.matchAll(pattern)) {
+    const markerName = match[1];
+    const marker = introMarkers[markerName as keyof typeof introMarkers];
+    if (!marker) continue;
+
+    const index = match.index ?? 0;
+    if (index > lastIndex) {
+      segments.push({ type: 'text', value: text.slice(lastIndex, index) });
+    }
+    segments.push({
+      type: 'link',
+      value: markerName,
+      href: marker.href,
+      ariaLabel: marker.ariaLabel,
+    });
+    lastIndex = index + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    segments.push({ type: 'text', value: text.slice(lastIndex) });
+  }
+
+  return segments;
+};
 ---
 
 <section
@@ -45,7 +88,7 @@ const hasPortrait = existsSync(
           href={about.subtitle.href}
           target="_blank"
           rel="noopener noreferrer"
-          class="link-draw transition-colors hover:text-terracotta focus-visible:text-terracotta focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta"
+          class={inlineLinkClass}
         >
           {about.subtitle.linkText}
         </a>
@@ -53,13 +96,31 @@ const hasPortrait = existsSync(
 
       <hr class="mt-8 border-0 border-t border-hairline md:mt-10" />
 
-      <p
-        class="mt-6 max-w-[34em] font-serif text-[length:var(--type-lede)] leading-[1.5] text-ink/85"
+      <div
+        class="mt-6 max-w-[34em] space-y-4 font-serif text-[length:var(--type-lede)] leading-[1.5] text-ink/85"
       >
-        <div class="mt-6 max-w-[34em] space-y-4 font-serif text-[length:var(--type-lede)] leading-[1.5] text-ink/85">
-  {about.intro.map((paragraph) => <p>{paragraph}</p>)}
-</div>
-      </p>
+        {
+          about.intro.map((paragraph) => (
+            <p>
+              {parseIntro(paragraph).map((segment) =>
+                segment.type === 'link' ? (
+                  <a
+                    href={segment.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={segment.ariaLabel}
+                    class={`${inlineLinkClass} italic`}
+                  >
+                    {segment.value}
+                  </a>
+                ) : (
+                  segment.value
+                ),
+              )}
+            </p>
+          ))
+        }
+      </div>
 
     </div>
 

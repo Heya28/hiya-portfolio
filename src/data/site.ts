@@ -54,9 +54,11 @@ export const site = {
       href: 'https://www.igdtuw.ac.in/',
     },
     intro: ['Hi! I am Hiya.',
-      'My resume can share my skills and work experiences, but it does not convey my thought process, passion for research and a continuous curiosity to learn more. Through this portfolio, I wish to document my learning journey, share silly little thoughts and capture those 2AM motivation bursts.', 
+      'My [resume] can share my skills and work experiences, but it does not convey my thought process, passion for research and a continuous curiosity to learn more. Through this portfolio, I wish to document my learning journey, share silly little thoughts and capture those 2AM motivation bursts.', 
       'Currently exploring Systems for ML and AI safety, and enjoying every confusing, rewarding moment of it. It is an area that I hope to work in, because the more I read, the more curious I get. '
     ],
+    resumeUrl: 'https://drive.google.com/file/d/1HVhns55pUf4_Bd_shstmLXfdgqqxZfZI/view?usp=sharing',
+    resumeAriaLabel: 'resume (opens in a new tab)',
   },
   contact: {
     placeholder:
