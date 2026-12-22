@@ -41,13 +41,13 @@ const hasPortrait = existsSync(
       <p
         class="mt-6 max-w-[28em] font-serif text-[length:var(--type-subtitle)] italic leading-snug text-sage md:mt-8"
       >
-        <a
-          href={about.subtitleHref}
+        {about.subtitle.prefix}{' '}<a
+          href={about.subtitle.href}
           target="_blank"
           rel="noopener noreferrer"
           class="link-draw transition-colors hover:text-terracotta focus-visible:text-terracotta focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta"
         >
-          {about.subtitle}
+          {about.subtitle.linkText}
         </a>
       </p>
 

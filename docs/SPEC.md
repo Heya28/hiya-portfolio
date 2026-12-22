@@ -19,14 +19,13 @@ Sticky top bar. Left: "hiya trehan" (lowercase serif). Right: About, Work, Proje
 Do NOT render numbered or uppercase labels such as "01 / ABOUT" anywhere. Each section shows only its heading. The first heading is exactly "About Me" in normal capitalization, with nothing above it.
 
 ## Sections of the single landing page
-1. About: heading "About Me". Sage italic subtitle. One intro paragraph. Links row: GitHub, LinkedIn, Email.
-   - NO leaf. On the right, a portrait slot (3:4) showing public/images/hiya-portrait.jpg if it exists. Until then, show a plain sand #ECE5D8 block of the same size, with no text in it. Small caption underneath, with the caption and alt text from src/data/site.ts. No CSS rectangles, no shadows, no gradients.
+1. About: heading "About Me". Sage italic subtitle. One intro paragraph. No links row (links live in Contact) and no caption under the portrait.
+   - NO leaf. On the right, a portrait slot (3:4) showing public/images/hiya-portrait.jpg if it exists. Until then, show a plain sand #ECE5D8 block of the same size, with no text in it. No CSS rectangles, no shadows, no gradients.
    - No stick figure or character animation anywhere on the site.
 2. Work: placeholder heading "Research & Experience". Hairline-separated rows. Clicking a row opens a centered modal (~75% of viewport, scrollable) with full-screen toggle, close button, backdrop click, Esc key.
 3. Projects: placeholder heading "Selected Systems & Products". Horizontal scroll with snap, ~3 cards visible on desktop, left/right buttons. Card images start grayscale and fade to color on hover, focus or click. Each card links to /projects/[slug] and shows GitHub / Live Demo links only if they exist.
 4. Writing: placeholder heading "Essays & field notes". Note cards built from real HTML/CSS text (never images of text), styled as paper: index card, kraft scrap, sage slip. They tilt slightly and straighten + lift on hover. Posts come from src/content/writing/*.md.
-5. Contact: its own calm section above a slim footer. Heading "Friends?". Warm, low-pressure copy. Links: email, GitHub, LinkedIn.
-All headings live in src/data/site.ts so they are easy to change.
+5. Contact: heading "Say hello" (from site.ts). One or two lines of warm, low-pressure copy as a clearly marked [Placeholder] I will rewrite. Links: email, GitHub, LinkedIn. One bold move: a full-width ink #24221F block with ivory text and a very large email address as the main element, with an underline-draw hover. Slim footer below with the site name and the year.
 
 ## Full-screen sections
 Every landing-page section fills the full viewport width and at least the full viewport height below the sticky nav, with its content vertically centered. Clicking a nav link smooth-scrolls to that section. Use CSS scroll-snap with "proximity" (never "mandatory"), so a section taller than the screen can still be scrolled. Offset the scroll position for the sticky nav height. Respect prefers-reduced-motion: no smooth scrolling, no snapping. No new dependencies.

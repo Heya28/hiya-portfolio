@@ -28,8 +28,11 @@ export const site = {
       { text: 'About', accent: false },
       { text: 'Me', accent: true },
     ],
-    subtitle: 'Junior @IGDTUW',
-    subtitleHref: 'https://www.igdtuw.ac.in/',
+    subtitle: {
+      prefix: 'Junior @',
+      linkText: 'IGDTUW',
+      href: 'https://www.igdtuw.ac.in/',
+    },
     intro: 'Hi! I am Hiya,',
     portraitAlt: '[Placeholder] Portrait of Hiya Trehan',
     linksLabel: 'Links',
