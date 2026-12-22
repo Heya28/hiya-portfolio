@@ -24,9 +24,13 @@ export const site = {
     exitFullscreenLabel: 'Exit full screen',
   },
   about: {
+    headingParts: [
+      { text: 'About', accent: false },
+      { text: 'Me', accent: true },
+    ],
     subtitle: 'Junior @IGDTUW',
-    intro:
-      'Hi! I am Hiya, a third-year B.Tech-IT student at Indira Gandhi Delhi Technical University for Women.',
+    subtitleHref: 'https://www.igdtuw.ac.in/',
+    intro: 'Hi! I am Hiya,',
     portraitAlt: '[Placeholder] Portrait of Hiya Trehan',
     linksLabel: 'Links',
     links: [

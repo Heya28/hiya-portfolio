@@ -3,12 +3,16 @@
 :root {
   --nav-h: 4rem;
 
-  --type-display: clamp(3.5rem, 8vw, 7rem);
+  --type-display: clamp(2.5rem, 8vw, 7rem);
+  --type-display-leading: 0.85;
+  --type-display-tracking: -0.04em;
   --type-subtitle: 1.5rem;
-  --type-lede: 1.25rem;
+  --type-lede: 1.05rem;
   --type-body: 1rem;
   --type-small: 0.875rem;
-  --type-nav: 0.8125rem;
+  --type-meta: 0.75rem;
+  --type-caption: 0.75rem;
+  --type-nav: 0.75rem;
 }
 
 html {
