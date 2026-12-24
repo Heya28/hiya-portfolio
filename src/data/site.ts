@@ -43,6 +43,17 @@ export const site = {
     fullscreenLabel: 'Full screen',
     exitFullscreenLabel: 'Exit full screen',
   },
+  projects: {
+    previousLabel: 'Previous projects',
+    nextLabel: 'Next projects',
+    githubLabel: 'GitHub',
+    liveDemoLabel: 'Live Demo',
+    opensInNewTabLabel: 'opens in a new tab',
+    backLabel: 'Back to projects',
+    overviewLabel: 'Overview',
+    technicalDetailsLabel: 'Technical details',
+    screenshotsLabel: 'Screenshots',
+  },
   about: {
     headingParts: [
       { text: 'About', accent: false },

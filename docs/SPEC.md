@@ -46,7 +46,13 @@ All names, numbers and claims in the mockups are PLACEHOLDERS written by another
 - Project name: "Credit Spread Monitor"
 
 ## Editorial touches (keep it quiet)
-At most three: (1) body links get an underline that draws in on hover; (2) sections fade in gently once as they enter the viewport; (3) text selection uses the terracotta accent on paper. All must respect prefers-reduced-motion. No new dependencies. No new colors, fonts or dark mode.
+## Motion (all CSS or tiny vanilla JS; no new dependencies; all disabled under prefers-reduced-motion)
+1. Page load: the About heading words slide up from behind a clip mask, one after another (about 80ms apart, 600ms each).
+2. Scroll reveal: each section's heading and content fade up 16px once, staggered, when entering the viewport (IntersectionObserver).
+3. Portrait: on load, a clip-path reveal that wipes the image in from the bottom.
+4. Section transitions: the nav underline slides between links instead of jumping.
+5. Project cards: image scale 1.03 on hover with the existing grayscale fade.
+6. One text ticker (a slow horizontally scrolling line of large serif text with items from site.ts) between About and Work, paused on hover.
 
 ## Editorial design pass (applies to the whole site)
 The goal is a confident magazine feel, not a polite template. Take principles from the references in docs/design/reference/ (scale contrast, density, big imagery); never copy their layouts or content.
