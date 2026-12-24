@@ -13,20 +13,28 @@ import { site } from '../data/site';
     >
       {site.wordmark}
     </a>
-    <ul class="flex items-center gap-4 font-sans text-[length:var(--type-nav)] tracking-[0.06em] text-ink md:gap-7">
+    <ul
+      data-nav-list
+      class="relative flex items-center gap-4 font-sans text-[length:var(--type-nav)] tracking-[0.06em] text-ink md:gap-7"
+    >
       {
         site.nav.map((item) => (
           <li>
             <a
               href={`/#${item.id}`}
               data-nav-link={item.id}
-              class="border-b border-transparent pb-0.5 hover:border-terracotta focus-visible:border-terracotta focus-visible:outline-none aria-[current=location]:border-terracotta"
+              class="inline-block pb-0.5 hover:text-terracotta focus-visible:text-terracotta focus-visible:outline-none aria-[current=location]:text-ink"
             >
               {item.label}
             </a>
           </li>
         ))
       }
+      <span
+        data-nav-underline
+        aria-hidden="true"
+        class="pointer-events-none absolute bottom-0 left-0 h-px w-px origin-left bg-terracotta opacity-0 transition-[transform,width] duration-300 ease-out motion-reduce:transition-none"
+      ></span>
     </ul>
   </nav>
 </header>
@@ -42,15 +50,50 @@ import { site } from '../data/site';
     })
     .filter((section): section is HTMLElement => section !== null);
 
+  const list = document.querySelector<HTMLElement>('[data-nav-list]');
+  const underline = document.querySelector<HTMLElement>('[data-nav-underline]');
+
+  let activeLink: HTMLAnchorElement | null = null;
+
+  const positionUnderline = (link: HTMLAnchorElement | null) => {
+    if (!underline || !link) return;
+    underline.style.width = `${link.offsetWidth}px`;
+    underline.style.transform = `translateX(${link.offsetLeft}px)`;
+    underline.style.opacity = '1';
+  };
+
   const setActive = (id: string) => {
     for (const link of links) {
       if (link.dataset.navLink === id) {
         link.setAttribute('aria-current', 'location');
+        activeLink = link;
       } else {
         link.removeAttribute('aria-current');
       }
     }
+    positionUnderline(activeLink);
   };
+
+  activeLink =
+    links.find((link) => link.getAttribute('aria-current') === 'location') ??
+    links[0] ??
+    null;
+  positionUnderline(activeLink);
+
+  for (const link of links) {
+    link.addEventListener('mouseenter', () => positionUnderline(link));
+    link.addEventListener('focus', () => positionUnderline(link));
+  }
+
+  list?.addEventListener('mouseleave', () => positionUnderline(activeLink));
+  list?.addEventListener('focusout', (event) => {
+    if (!list.contains(event.relatedTarget as Node | null)) {
+      positionUnderline(activeLink);
+    }
+  });
+
+  window.addEventListener('resize', () => positionUnderline(activeLink));
+  document.fonts?.ready.then(() => positionUnderline(activeLink));
 
   const observer = new IntersectionObserver(
     (entries) => {

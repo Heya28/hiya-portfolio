@@ -23,9 +23,50 @@ const { title = site.title } = Astro.props;
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400..600&display=swap"
       rel="stylesheet"
     />
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion-ready');
+      }
+    </script>
   </head>
   <body class="bg-paper font-sans text-ink antialiased">
     <Nav />
     <slot />
+    <script>
+      const root = document.documentElement;
+      const revealItems = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-reveal]'),
+      );
+
+      if (
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        !('IntersectionObserver' in window)
+      ) {
+        root.classList.remove('motion-ready');
+        for (const item of revealItems) item.classList.add('is-revealed');
+      } else {
+        const groupCounts = new Map<Element, number>();
+        for (const item of revealItems) {
+          const group =
+            item.closest('section, [data-motion-group]') ?? document.body;
+          const index = groupCounts.get(group) ?? 0;
+          item.style.setProperty('--reveal-delay', `${index * 90}ms`);
+          groupCounts.set(group, index + 1);
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-revealed');
+              observer.unobserve(entry.target);
+            }
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -8% 0px' },
+        );
+
+        for (const item of revealItems) observer.observe(item);
+      }
+    </script>
   </body>
 </html>

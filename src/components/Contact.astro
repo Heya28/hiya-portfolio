@@ -19,6 +19,7 @@ const lastWordIndex = headingWords.length - 1;
     >
       <h2
         id="contact-heading"
+        data-reveal
         aria-label={headings.contact}
         class="max-w-full font-serif text-[length:var(--type-display)] font-normal leading-[0.9] tracking-[var(--type-display-tracking)]"
       >
@@ -40,12 +41,16 @@ const lastWordIndex = headingWords.length - 1;
       </h2>
 
       <p
+        data-reveal
         class="mt-6 max-w-[34em] font-sans text-[length:var(--type-lede)] leading-[1.6] md:mt-8"
       >
         {contact.placeholder}
       </p>
 
-      <div class="mt-12 border-t border-paper/20 pt-6 md:mt-16 md:pt-8">
+      <div
+        data-reveal
+        class="mt-12 border-t border-paper/20 pt-6 md:mt-16 md:pt-8"
+      >
         <ul
           class="flex flex-wrap items-baseline gap-x-8 gap-y-3 font-sans text-[length:var(--type-body)] md:gap-x-10"
         >

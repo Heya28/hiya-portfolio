@@ -75,4 +75,15 @@ export const site = {
     placeholder:
       "Discussions, ideas, tangents. All are welcome.",
   },
+  ticker: {
+    ariaLabel: 'Highlights',
+    items: [
+      'Hi! I am Hiya.',
+      'Systems for ML',
+      'AI safety',
+      'Research & Experience',
+      'Essays & field notes',
+      'Say hello',
+    ],
+  },
 } as const;
