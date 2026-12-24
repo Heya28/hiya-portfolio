@@ -1,10 +1,10 @@
 ---
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { getCollection } from 'astro:content';
 import { site } from '../data/site';
-import { projects } from '../data/projects';
 
-const { headings, projects: projectsUi } = site;
+const { headings, projects: projectsUi, projectsEmpty } = site;
 const headingWords = headings.projects.split(' ');
 const lastWordIndex = headingWords.length - 1;
 const headingClass =
@@ -12,12 +12,21 @@ const headingClass =
 const controlClass =
   'flex h-10 w-10 items-center justify-center rounded-full border border-hairline text-ink transition-colors hover:border-terracotta hover:text-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta disabled:cursor-not-allowed disabled:border-hairline disabled:text-ink/30 disabled:hover:border-hairline disabled:hover:text-ink/30 motion-reduce:transition-none';
 
-const projectsWithAssets = projects.map((project) => ({
-  ...project,
-  hasImage: existsSync(
-    resolve(process.cwd(), 'public', project.image.replace(/^\//, '')),
-  ),
-}));
+const hasPublicImage = (src?: string) => {
+  if (!src) return false;
+  const trimmed = src.trim();
+  if (!trimmed || trimmed.startsWith('[Placeholder')) return false;
+  return existsSync(resolve(process.cwd(), 'public', trimmed.replace(/^\//, '')));
+};
+
+const projectsWithAssets = (await getCollection('projects'))
+  .filter((project) => !project.data.draft)
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((project) => ({
+    slug: project.id,
+    ...project.data,
+    hasImage: hasPublicImage(project.data.image),
+  }));
 ---
 
 <section
@@ -46,51 +55,54 @@ const projectsWithAssets = projects.map((project) => ({
           ))
         }
       </h2>
-      <div class="flex shrink-0 items-center gap-2">
-        <button
-          type="button"
-          data-projects-prev
-          aria-label={projectsUi.previousLabel}
-          class={controlClass}
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            class="h-4 w-4"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
+      {projectsWithAssets.length > 0 && (
+        <div class="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            data-projects-prev
+            aria-label={projectsUi.previousLabel}
+            class={controlClass}
           >
-            <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"
-            ></path>
-          </svg>
-        </button>
-        <button
-          type="button"
-          data-projects-next
-          aria-label={projectsUi.nextLabel}
-          class={controlClass}
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            class="h-4 w-4"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"
+              ></path>
+            </svg>
+          </button>
+          <button
+            type="button"
+            data-projects-next
+            aria-label={projectsUi.nextLabel}
+            class={controlClass}
           >
-            <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"
-            ></path>
-          </svg>
-        </button>
-      </div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      )}
     </div>
 
-    <ul
-      data-projects-track
-      data-reveal
-      class="mt-8 flex snap-x snap-proximity gap-6 overflow-x-auto pb-4 scroll-smooth [scrollbar-width:none] motion-reduce:scroll-auto motion-reduce:snap-none md:mt-10 [&::-webkit-scrollbar]:hidden"
-    >
+    {projectsWithAssets.length > 0 ? (
+      <ul
+        data-projects-track
+        data-reveal
+        class="mt-8 flex snap-x snap-proximity gap-6 overflow-x-auto pb-4 scroll-smooth [scrollbar-width:none] motion-reduce:scroll-auto motion-reduce:snap-none md:mt-10 [&::-webkit-scrollbar]:hidden"
+      >
       {
         projectsWithAssets.map((project) => (
           <li class="w-[82%] shrink-0 snap-start sm:w-[calc((100%_-_1.5rem)/2)] md:w-[calc((100%_-_3rem)/3)]">
@@ -100,13 +112,13 @@ const projectsWithAssets = projects.map((project) => ({
                 class="flex flex-1 flex-col p-4 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-terracotta md:p-5"
               >
                 <div class="aspect-[4/3] w-full overflow-hidden border border-hairline bg-paper-writing">
-                  {project.hasImage ? (
+                  {project.hasImage && project.image ? (
                     <img
                       src={project.image}
-                      alt={project.imageAlt}
+                      alt={project.imageAlt ?? ''}
                       loading="lazy"
                       decoding="async"
-                      class="h-full w-full object-cover grayscale transition-[filter,transform] duration-500 group-hover:scale-[1.03] group-hover:grayscale-0 group-focus-within:scale-[1.03] group-focus-within:grayscale-0 group-active:scale-[1.03] group-active:grayscale-0 motion-reduce:scale-none motion-reduce:transition-none"
+                      class="project-card-image h-full w-full object-cover grayscale group-hover:grayscale-0 group-focus-within:grayscale-0 group-active:grayscale-0"
                     />
                   ) : (
                     <div
@@ -172,7 +184,15 @@ const projectsWithAssets = projects.map((project) => ({
           </li>
         ))
       }
-    </ul>
+      </ul>
+    ) : (
+      <p
+        data-reveal
+        class="mt-8 max-w-prose font-serif text-[length:var(--type-lede)] leading-[1.6] text-ink/70"
+      >
+        {projectsEmpty}
+      </p>
+    )}
   </div>
 </section>
 

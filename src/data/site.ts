@@ -50,10 +50,12 @@ export const site = {
     liveDemoLabel: 'Live Demo',
     opensInNewTabLabel: 'opens in a new tab',
     backLabel: 'Back to projects',
+    contentsLabel: 'Contents',
     overviewLabel: 'Overview',
     technicalDetailsLabel: 'Technical details',
     screenshotsLabel: 'Screenshots',
   },
+  projectsEmpty: '[Placeholder] Projects are on their way.',
   about: {
     headingParts: [
       { text: 'About', accent: false },
@@ -68,22 +70,24 @@ export const site = {
       'My [resume] can share my skills and work experiences, but it does not convey my thought process, passion for research and a continuous curiosity to learn more. Through this portfolio, I wish to document my learning journey, share silly little thoughts and capture those 2AM motivation bursts.', 
       'Currently exploring Systems for ML and AI safety, and enjoying every confusing, rewarding moment of it. It is an area that I hope to work in, because the more I read, the more curious I get. '
     ],
+    stripIntro: "A list of things I'm curious about:",
+    stripItems: [
+      { text: 'why can an AI be confident and still be wrong?' },
+      { text: 'the hidden bottlenecks in AI inference' },
+      {
+        old: 'AI found a vulnerability.',
+        text: 'it proposed a hypothesis.',
+      },
+      { text: 'the art of asking better questions' },
+      { text: 'the economics of human behaviour' },
+      {text: 'can intelligence exist without consciousness?'},
+      {text:'can regulation keep pace with AI development?'}
+    ],
     resumeUrl: 'https://drive.google.com/file/d/1HVhns55pUf4_Bd_shstmLXfdgqqxZfZI/view?usp=sharing',
     resumeAriaLabel: 'resume (opens in a new tab)',
   },
   contact: {
     placeholder:
       "Discussions, ideas, tangents. All are welcome.",
-  },
-  ticker: {
-    ariaLabel: 'Highlights',
-    items: [
-      'Hi! I am Hiya.',
-      'Systems for ML',
-      'AI safety',
-      'Research & Experience',
-      'Essays & field notes',
-      'Say hello',
-    ],
   },
 } as const;

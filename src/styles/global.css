@@ -13,6 +13,22 @@
   --type-meta: 0.75rem;
   --type-caption: 0.75rem;
   --type-nav: 0.75rem;
+
+  --about-strip-height: 3.25rem;
+  --about-strip-font-size: clamp(1rem, 1.3vw, 1.25rem);
+  --about-strip-line-height: 1.2;
+  --about-strip-letter-spacing: 0;
+  --about-strip-intro-size: clamp(0.875rem, 1.1vw, 1rem);
+  --about-strip-label-gap: 2rem;
+  --about-strip-dot-size: 0.25rem;
+  --about-strip-gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  --about-strip-row-gap: 0.5rem;
+  --about-strip-static-pad: 0.75rem;
+  --about-strip-duration: 70s;
+  --about-strip-ink-opacity: 85%;
+  --about-strip-old-opacity: 55%;
+  --about-strip-strike-width: 1.5px;
+  --about-strip-underline-width: 1.5px;
 }
 
 html {
@@ -55,6 +71,20 @@ html {
   @media (prefers-reduced-motion: reduce) {
     .link-draw::after {
       transition: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .project-card-image {
+      transition:
+        filter 500ms ease,
+        scale 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .group:hover .project-card-image,
+    .group:focus-within .project-card-image,
+    .group:active .project-card-image {
+      scale: 1.03;
     }
   }
 }

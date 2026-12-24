@@ -13,29 +13,30 @@ import { site } from '../data/site';
     >
       {site.wordmark}
     </a>
-    <ul
-      data-nav-list
-      class="relative flex items-center gap-4 font-sans text-[length:var(--type-nav)] tracking-[0.06em] text-ink md:gap-7"
-    >
-      {
-        site.nav.map((item) => (
-          <li>
-            <a
-              href={`/#${item.id}`}
-              data-nav-link={item.id}
-              class="inline-block pb-0.5 hover:text-terracotta focus-visible:text-terracotta focus-visible:outline-none aria-[current=location]:text-ink"
-            >
-              {item.label}
-            </a>
-          </li>
-        ))
-      }
+    <div data-nav-list class="relative">
+      <ul
+        class="flex items-center gap-4 font-sans text-[length:var(--type-nav)] tracking-[0.06em] text-ink md:gap-7"
+      >
+        {
+          site.nav.map((item) => (
+            <li>
+              <a
+                href={`/#${item.id}`}
+                data-nav-link={item.id}
+                class="inline-block pb-0.5 hover:text-terracotta focus-visible:text-terracotta focus-visible:outline-none aria-[current=location]:text-ink"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
       <span
         data-nav-underline
         aria-hidden="true"
         class="pointer-events-none absolute bottom-0 left-0 h-px w-px origin-left bg-terracotta opacity-0 transition-[transform,width] duration-300 ease-out motion-reduce:transition-none"
       ></span>
-    </ul>
+    </div>
   </nav>
 </header>
 
@@ -54,12 +55,26 @@ import { site } from '../data/site';
   const underline = document.querySelector<HTMLElement>('[data-nav-underline]');
 
   let activeLink: HTMLAnchorElement | null = null;
+  let hoveredLink: HTMLAnchorElement | null = null;
+  let focusedLink: HTMLAnchorElement | null = null;
 
-  const positionUnderline = (link: HTMLAnchorElement | null) => {
+  const positionUnderline = (
+    link: HTMLAnchorElement | null,
+    immediate = false,
+  ) => {
     if (!underline || !link) return;
+    if (immediate) underline.style.transition = 'none';
     underline.style.width = `${link.offsetWidth}px`;
     underline.style.transform = `translateX(${link.offsetLeft}px)`;
     underline.style.opacity = '1';
+    if (immediate) {
+      underline.getBoundingClientRect();
+      underline.style.transition = '';
+    }
+  };
+
+  const updateUnderline = (immediate = false) => {
+    positionUnderline(focusedLink ?? hoveredLink ?? activeLink, immediate);
   };
 
   const setActive = (id: string) => {
@@ -71,29 +86,44 @@ import { site } from '../data/site';
         link.removeAttribute('aria-current');
       }
     }
-    positionUnderline(activeLink);
+    focusedLink = null;
+    updateUnderline();
   };
 
   activeLink =
     links.find((link) => link.getAttribute('aria-current') === 'location') ??
     links[0] ??
     null;
-  positionUnderline(activeLink);
+  updateUnderline(true);
 
   for (const link of links) {
-    link.addEventListener('mouseenter', () => positionUnderline(link));
-    link.addEventListener('focus', () => positionUnderline(link));
+    link.addEventListener('mouseenter', () => {
+      hoveredLink = link;
+      updateUnderline();
+    });
+    link.addEventListener('focus', () => {
+      focusedLink = link;
+      updateUnderline();
+    });
+    link.addEventListener('blur', () => {
+      if (focusedLink === link) focusedLink = null;
+      updateUnderline();
+    });
   }
 
-  list?.addEventListener('mouseleave', () => positionUnderline(activeLink));
+  list?.addEventListener('mouseleave', () => {
+    hoveredLink = null;
+    updateUnderline();
+  });
   list?.addEventListener('focusout', (event) => {
     if (!list.contains(event.relatedTarget as Node | null)) {
-      positionUnderline(activeLink);
+      focusedLink = null;
+      updateUnderline();
     }
   });
 
-  window.addEventListener('resize', () => positionUnderline(activeLink));
-  document.fonts?.ready.then(() => positionUnderline(activeLink));
+  window.addEventListener('resize', () => updateUnderline());
+  document.fonts?.ready.then(() => updateUnderline());
 
   const observer = new IntersectionObserver(
     (entries) => {

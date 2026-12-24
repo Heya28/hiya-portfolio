@@ -17,7 +17,10 @@ Project instructions for AI coding agents working on the Hiya Trehan portfolio.
 
 1. **All copy lives in data/content files — never inside components.**
    - Site copy, headings, nav labels, section text, speech-bubble text, and
-     link labels: `src/data/*.ts` (`site.ts`, `experience.ts`, `projects.ts`).
+     link labels: `src/data/*.ts` (`site.ts`, `experience.ts`).
+   - Projects: `src/content/projects/*.md` with frontmatter
+     `title`, `summary`, `image` (optional), `imageAlt` (optional),
+     `githubUrl` (optional), `liveDemoUrl` (optional), `order`, `draft`.
    - Essays and notes: `src/content/writing/*.md` with frontmatter
      `title`, `date`, `summary`, `tag`, `paperStyle`
      (`index-card | kraft | sage-note`), `tiltDeg`, `draft`.
@@ -41,16 +44,16 @@ Project instructions for AI coding agents working on the Hiya Trehan portfolio.
 - Framework: Astro + Tailwind CSS. Single landing page with sections
   About, Work, Projects, Writing, Contact, plus full pages
   `/projects/[slug]` and `/writing/[slug]`.
-- Content collections from `src/content/writing/*.md`; math rendered with
+- Content collections from `src/content/writing/*.md` and
+  `src/content/projects/*.md`; math rendered with
   remark-math + rehype-katex.
 - Assets: `public/images/`
-- Planned data files: `src/data/site.ts`, `src/data/experience.ts`,
-  `src/data/projects.ts`.
+- Data files: `src/data/site.ts`, `src/data/experience.ts`.
 
 ## Definition of done
 
-- All copy lives in `src/data/*.ts` or `src/content/writing/*.md`; grep
-  components for stray prose before finishing.
+- All copy lives in `src/data/*.ts`, `src/content/writing/*.md`, or
+  `src/content/projects/*.md`; grep components for stray prose before finishing.
 - `npm run build` passes.
 - The change is small, explained, and respects the section order.
 - No dependencies added without approval.

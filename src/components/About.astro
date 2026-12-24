@@ -4,12 +4,17 @@ import { resolve } from 'node:path';
 import { site } from '../data/site';
 
 const { about, headings } = site;
+type StripItem = { text: string; old?: string };
+const stripItems: readonly StripItem[] = about.stripItems;
 const hasPortrait = existsSync(
   resolve(process.cwd(), 'public/images/hiya-portrait.jpg'),
 );
 
 const inlineLinkClass =
   'link-draw text-terracotta transition-colors hover:text-sage focus-visible:text-sage focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta motion-reduce:transition-none';
+
+const aboutColumnGutter =
+  'px-6 md:pr-10 md:pl-[max(2.5rem,calc((100vw_-_75rem)/2_+_2.5rem))] lg:pr-16';
 
 const introMarkers = {
   resume: {
@@ -50,99 +55,89 @@ const parseIntro = (text: string) => {
 
   return segments;
 };
-
-let wordIndex = 0;
-const headingParts = about.headingParts.map((part) => ({
-  accent: part.accent,
-  words: part.text
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((text) => ({
-      text,
-      delay: wordIndex++ * 80,
-    })),
-}));
 ---
 
 <section
   id="about"
   aria-labelledby="about-heading"
-  class="flex min-h-[calc(100dvh_-_var(--nav-h))] scroll-mt-[var(--nav-h)] snap-start overflow-hidden bg-paper"
+  class="about-section flex min-h-[calc(100dvh_-_var(--nav-h))] scroll-mt-[var(--nav-h)] snap-start flex-col overflow-x-clip bg-paper md:h-[calc(100dvh_-_var(--nav-h))] md:min-h-0"
 >
   <div
-    class="grid w-full grid-cols-1 md:min-h-[calc(100dvh_-_var(--nav-h))] md:grid-cols-12"
+    class="grid w-full grid-cols-1 md:min-h-0 md:flex-1 md:grid-cols-12"
   >
     <div
-      class="flex min-w-0 flex-col justify-center px-6 py-16 md:col-span-8 md:py-14 md:pr-10 md:pl-[max(2.5rem,calc((100vw_-_75rem)/2_+_2.5rem))] lg:pr-16"
+      class={`flex min-h-0 min-w-0 flex-col overflow-y-auto py-[var(--about-pad-y)] md:col-span-8 ${aboutColumnGutter}`}
     >
-      <h1
-        id="about-heading"
-        aria-label={headings.about}
-        class="flex flex-col font-serif text-[length:var(--type-display)] font-normal leading-[var(--type-display-leading)] tracking-[var(--type-display-tracking)]"
-      >
-        {
-          about.headingParts.map((part, index) => (
-            <span class="about-word -my-[0.06em] block overflow-hidden py-[0.06em]">
-              <span
-                class:list={[
-                  'block will-change-transform',
-                  part.accent ? 'italic text-sage' : 'text-ink',
-                ]}
-                style={`--word-index:${index}`}
-              >
-                {part.text}
-              </span>
-            </span>
-          ))
-        }
-      </h1>
-
-      <p
-        data-reveal
-        class="mt-6 max-w-[28em] font-serif text-[length:var(--type-subtitle)] italic leading-snug text-sage md:mt-8"
-      >
-        {about.subtitle.prefix}{' '}<a
-          href={about.subtitle.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          class={inlineLinkClass}
+      <div class="my-auto w-full">
+        <h1
+          id="about-heading"
+          aria-label={headings.about}
+          class="flex flex-col font-serif text-[length:var(--about-heading-size)] font-normal leading-[var(--type-display-leading)] tracking-[var(--type-display-tracking)]"
         >
-          {about.subtitle.linkText}
-        </a>
-      </p>
+          {
+            about.headingParts.map((part, index) => (
+              <span class="about-word -my-[0.06em] block overflow-hidden py-[0.06em]">
+                <span
+                  class:list={[
+                    'block will-change-transform',
+                    part.accent ? 'italic text-sage' : 'text-ink',
+                  ]}
+                  style={`--word-index:${index}`}
+                >
+                  {part.text}
+                </span>
+              </span>
+            ))
+          }
+        </h1>
 
-      <hr class="mt-8 border-0 border-t border-hairline md:mt-10" />
+        <p
+          data-reveal
+          class="mt-[var(--about-space-subtitle)] max-w-[28em] font-serif text-[length:var(--type-subtitle)] italic leading-snug text-sage"
+        >
+          {about.subtitle.prefix}{' '}<a
+            href={about.subtitle.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={inlineLinkClass}
+          >
+            {about.subtitle.linkText}
+          </a>
+        </p>
 
-      <div
-        data-reveal
-        class="mt-6 max-w-[34em] space-y-4 font-serif text-[length:var(--type-lede)] leading-[1.5] text-ink/85"
-      >
-        {
-          about.intro.map((paragraph) => (
-            <p>
-              {parseIntro(paragraph).map((segment) =>
-                segment.type === 'link' ? (
-                  <a
-                    href={segment.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={segment.ariaLabel}
-                    class={`${inlineLinkClass} italic`}
-                  >
-                    {segment.value}
-                  </a>
-                ) : (
-                  segment.value
-                ),
-              )}
-            </p>
-          ))
-        }
+        <hr class="mt-[var(--about-space-rule)] border-0 border-t border-hairline" />
+
+        <div
+          data-reveal
+          class="mt-[var(--about-space-intro)] max-w-[34em] space-y-4 font-serif text-[length:var(--type-lede)] leading-[1.5] text-ink/85"
+        >
+          {
+            about.intro.map((paragraph) => (
+              <p>
+                {parseIntro(paragraph).map((segment) =>
+                  segment.type === 'link' ? (
+                    <a
+                      href={segment.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={segment.ariaLabel}
+                      class={`${inlineLinkClass} italic`}
+                    >
+                      {segment.value}
+                    </a>
+                  ) : (
+                    segment.value
+                  ),
+                )}
+              </p>
+            ))
+          }
+        </div>
+
       </div>
-
     </div>
 
-    <figure class="flex min-w-0 flex-col md:col-span-4 md:col-start-9">
+    <figure class="flex min-h-0 min-w-0 flex-col md:col-span-4 md:col-start-9">
       <div
         class="portrait-reveal aspect-[3/4] w-full overflow-hidden bg-paper-writing md:aspect-auto md:min-h-0 md:flex-1"
       >
@@ -151,7 +146,7 @@ const headingParts = about.headingParts.map((part) => ({
             <img
               src="/images/hiya-portrait.jpg"
               alt={about.portraitAlt}
-              class="portrait-reveal h-full w-full object-cover"
+              class="h-full w-full object-cover"
             />
           ) : (
             <div
@@ -163,57 +158,155 @@ const headingParts = about.headingParts.map((part) => ({
       </div>
     </figure>
   </div>
+
+  <div class={`w-full min-w-0 shrink-0 ${aboutColumnGutter}`}>
+    <p
+      id="about-strip-intro"
+      class="about-strip-label mb-[var(--about-strip-row-gap)]"
+    >
+      {about.stripIntro}
+    </p>
+  </div>
+
+  <div
+    data-about-strip
+    role="region"
+    aria-labelledby="about-strip-intro"
+    tabindex="0"
+    class="about-strip flex h-[var(--about-strip-height)] w-full min-w-0 shrink-0 items-center overflow-hidden border-y border-hairline"
+  >
+    <div class="about-strip-viewport w-full min-w-0 overflow-hidden">
+      <div class="about-strip-track flex w-max items-center">
+        {
+          [0, 1].map((copy) => (
+            <ul
+              class="about-strip-list flex shrink-0 items-center"
+              aria-hidden={copy === 1 ? 'true' : undefined}
+            >
+              {stripItems.map((item) => (
+                <li class="about-strip-item flex shrink-0 items-center">
+                  <span class="about-strip-text-wrap inline-flex items-baseline whitespace-nowrap">
+                    {item.old ? (
+                      <span class="about-strip-old relative mr-[0.3em] inline-block">
+                        {item.old}
+                      </span>
+                    ) : null}
+                    <span class="about-strip-text relative inline-block">
+                      {item.text}
+                    </span>
+                  </span>
+                  <span class="about-strip-dot" aria-hidden="true" />
+                </li>
+              ))}
+            </ul>
+          ))
+        }
+      </div>
+    </div>
+  </div>
 </section>
 
-<style>
-  .about-word-mask {
-    display: inline-block;
-    overflow: hidden;
-    margin: -0.06em -0.1em -0.14em;
-    padding: 0.06em 0.1em 0.14em;
-    vertical-align: bottom;
-  }
+<script>
+  const strips = document.querySelectorAll<HTMLElement>('[data-about-strip]');
 
-  .about-word {
-    display: inline-block;
-    will-change: transform;
-    animation: about-word-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: var(--word-delay, 0ms);
-  }
+  for (const strip of strips) {
+    const release = () => strip.removeAttribute('data-held');
 
-  @keyframes about-word-rise {
-    from {
-      transform: translateY(110%);
-    }
-    to {
-      transform: translateY(0);
-    }
+    strip.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      strip.setAttribute('data-held', '');
+    });
+    strip.addEventListener('pointerup', release);
+    strip.addEventListener('pointercancel', release);
+    strip.addEventListener('pointerleave', release);
+    window.addEventListener('blur', release);
   }
-
-  .portrait-reveal {
-    animation: portrait-wipe 900ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
-  }
-
-  @keyframes portrait-wipe {
-    from {
-      clip-path: inset(100% 0 0 0);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .about-word,
-    .portrait-reveal {
-      animation: none;
-      transform: none;
-      clip-path: none;
-    }
-  }
-</style>
+</script>
 
 <style>
+  .about-section {
+    --about-pad-y: clamp(0.875rem, 2.2vh, 2rem);
+    --about-space-subtitle: clamp(0.625rem, 1.8vh, 1.75rem);
+    --about-space-rule: clamp(0.875rem, 2.25vh, 2.25rem);
+    --about-space-intro: clamp(0.625rem, 1.75vh, 1.25rem);
+    --about-heading-size: min(var(--type-display), 16vh);
+  }
+
+  .about-strip:focus-visible {
+    outline: 2px solid #a96248;
+    outline-offset: -2px;
+  }
+
+  .about-strip-label {
+    font-family: var(--font-serif);
+    font-size: var(--about-strip-intro-size);
+    font-style: italic;
+    line-height: var(--about-strip-line-height);
+    letter-spacing: var(--about-strip-letter-spacing);
+    color: var(--color-sage);
+  }
+
+  .about-strip-text-wrap {
+    font-family: var(--font-serif);
+    font-size: var(--about-strip-font-size);
+    font-style: normal;
+    line-height: var(--about-strip-line-height);
+    letter-spacing: var(--about-strip-letter-spacing);
+    color: color-mix(
+      in srgb,
+      var(--color-ink) var(--about-strip-ink-opacity),
+      transparent
+    );
+  }
+
+  .about-strip-old {
+    color: color-mix(
+      in srgb,
+      var(--color-ink) var(--about-strip-old-opacity),
+      transparent
+    );
+  }
+
+  .about-strip-old::after {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: var(--about-strip-strike-width);
+    background-color: #a96248;
+    content: "";
+    pointer-events: none;
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .about-strip-text {
+    transition: color 180ms ease;
+  }
+
+  .about-strip-text::after {
+    position: absolute;
+    right: 0;
+    bottom: -0.08em;
+    left: 0;
+    height: var(--about-strip-underline-width);
+    background-color: currentColor;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms ease;
+  }
+
+  .about-strip-dot {
+    display: inline-block;
+    width: var(--about-strip-dot-size);
+    height: var(--about-strip-dot-size);
+    margin-inline: var(--about-strip-gap);
+    border-radius: 9999px;
+    background-color: var(--color-terracotta);
+    flex-shrink: 0;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .about-word > span {
       animation: about-word-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -223,6 +316,90 @@ const headingParts = about.headingParts.map((part) => ({
     .portrait-reveal {
       animation: portrait-wipe 900ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
     }
+
+    .about-strip-track {
+      animation: about-strip-scroll var(--about-strip-duration) linear infinite;
+      will-change: transform;
+    }
+
+    .about-strip:focus-visible .about-strip-track,
+    .about-strip[data-held] .about-strip-track {
+      animation-play-state: paused;
+    }
+
+    .about-strip-old::after {
+      transform: scaleX(0);
+      animation: about-strip-strike 600ms cubic-bezier(0.22, 1, 0.36, 1)
+        180ms forwards;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .about-strip:hover .about-strip-track {
+      animation-play-state: paused;
+    }
+
+    .about-strip-item:hover .about-strip-text,
+    .about-strip-item:hover .about-strip-old {
+      color: #a96248;
+    }
+
+    .about-strip-item:hover .about-strip-text::after {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-strip {
+      height: auto;
+      padding-block: var(--about-strip-static-pad);
+    }
+
+    .about-strip-track {
+      width: auto;
+      animation: none;
+      transform: none;
+    }
+
+    .about-strip-list[aria-hidden='true'] {
+      display: none;
+    }
+
+    .about-strip-list {
+      width: 100%;
+      flex-wrap: wrap;
+      row-gap: var(--about-strip-row-gap);
+    }
+
+    .about-strip-item {
+      max-width: 100%;
+      min-width: 0;
+      flex: 0 1 auto;
+      flex-wrap: wrap;
+    }
+
+    .about-strip-text-wrap {
+      max-width: 100%;
+      flex-wrap: wrap;
+      white-space: normal;
+    }
+
+    .about-strip-old {
+      max-width: 100%;
+      white-space: normal;
+      text-decoration: line-through;
+      text-decoration-color: #a96248;
+      text-decoration-thickness: var(--about-strip-strike-width);
+    }
+
+    .about-strip-old::after,
+    .about-strip-text::after {
+      display: none;
+    }
+
+    .about-strip-text {
+      transition: none;
+    }
   }
 
   @keyframes about-word-rise {
@@ -240,6 +417,24 @@ const headingParts = about.headingParts.map((part) => ({
     }
     to {
       clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes about-strip-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes about-strip-strike {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
     }
   }
 </style>
