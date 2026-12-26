@@ -44,7 +44,7 @@ Under prefers-reduced-motion: no scrolling or drawing, show a static wrapped lis
 All sizes are CSS variables in global.css. No new dependencies. All text comes from site.ts. The old band between About and Work is removed.
 
 ## Full pages (same paper look, "Back" link, readable width ~68ch)
-- /projects/[slug]: overview, technical details, screenshots, GitHub, live demo
+- /projects/[slug]: overview, technical details, GitHub, live demo. Project images are used in the carousel only.
 - /writing/[slug]: full note from Markdown, math rendered with KaTeX
 
 ## Editable content (no copy inside components)
@@ -66,7 +66,7 @@ All names, numbers and claims in the mockups are PLACEHOLDERS written by another
 5. Project cards: image scale 1.03 on hover with the existing grayscale fade.
 
 ## Projects as content files
-Every project is one Markdown file at src/content/projects/<slug>.md. Frontmatter: title, summary, image (optional), imageAlt (optional), githubUrl (optional, valid URL when present), liveDemoUrl (optional, valid URL when present), order (number), draft (boolean). The body is the case study, with a table of contents built from its ## headings. No project text lives in TypeScript. The Projects carousel and /projects/[slug] read from the collection, sorted by order, skipping drafts. A project with an empty body shows only its header (title, summary, links, image). When image is missing or its file does not exist, the card and detail header show a plain sand #ECE5D8 block of the same size instead of an <img>. When there are no published projects, the Projects section shows projectsEmpty from site.ts instead of an empty carousel. The content collection schema validates the fields. I write all project text myself; never invent content. No new dependencies.
+Every project is one Markdown file at src/content/projects/<slug>.md. Frontmatter: title, summary, image (optional), imageAlt (optional), githubUrl (optional, valid URL when present), liveDemoUrl (optional, valid URL when present), order (number), draft (boolean). Project images are used in the carousel only; detail pages do not render the frontmatter image. The body is the case study, with a table of contents built from its ## headings. No project text lives in TypeScript. The Projects carousel and /projects/[slug] read from the collection, sorted by order, skipping drafts. A project with an empty body shows only its header (title, summary, links). When an image is missing or its file does not exist, the carousel card shows a plain sand #ECE5D8 block of the same size instead of an <img>. When there are no published projects, the Projects section shows projectsEmpty from site.ts instead of an empty carousel. The content collection schema validates the fields. I write all project text myself; never invent content. No new dependencies.
 
 ## Editorial design pass (applies to the whole site)
 The goal is a confident magazine feel, not a polite template. Take principles from the references in docs/design/reference/ (scale contrast, density, big imagery); never copy their layouts or content.

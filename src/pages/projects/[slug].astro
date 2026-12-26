@@ -1,6 +1,4 @@
 ---
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data/site';
@@ -26,14 +24,6 @@ const { projects: projectsUi } = site;
 const linkClass =
   'link-draw text-terracotta transition-colors hover:text-sage focus-visible:text-sage focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta motion-reduce:transition-none';
 
-const hasPublicImage = (src?: string) => {
-  if (!src) return false;
-  const trimmed = src.trim();
-  if (!trimmed || trimmed.startsWith('[Placeholder')) return false;
-  return existsSync(resolve(process.cwd(), 'public', trimmed.replace(/^\//, '')));
-};
-
-const hasHeaderImage = hasPublicImage(project.image);
 const caseStudy = await render(entry);
 const CaseStudyContent = caseStudy.Content;
 const contentsHeadings = caseStudy.headings.filter(
@@ -49,7 +39,7 @@ const hasBody = Boolean(entry.body?.trim());
         {projectsUi.backLabel}
       </a>
 
-      <header class="mt-8 border-b border-hairline pb-10">
+      <header class="mt-8 pb-10">
         <h1
           class="font-serif text-4xl font-normal leading-tight tracking-tight text-ink md:text-5xl"
         >
@@ -87,25 +77,6 @@ const hasBody = Boolean(entry.body?.trim());
             )}
           </div>
         )}
-
-        <div
-          class="mt-8 aspect-[16/10] w-full overflow-hidden border border-hairline bg-paper-writing"
-        >
-          {hasHeaderImage && project.image ? (
-            <img
-              src={project.image}
-              alt={project.imageAlt ?? ''}
-              loading="lazy"
-              decoding="async"
-              class="h-full w-full object-cover"
-            />
-          ) : (
-            <div
-              class="h-full w-full bg-paper-writing"
-              aria-hidden="true"
-            />
-          )}
-        </div>
       </header>
 
       {
@@ -114,7 +85,7 @@ const hasBody = Boolean(entry.body?.trim());
             {contentsHeadings.length > 0 && (
               <nav
                 aria-labelledby="contents-heading"
-                class="mt-10 border-y border-hairline py-6"
+                class="border-y border-hairline py-6"
               >
                 <h2
                   id="contents-heading"
