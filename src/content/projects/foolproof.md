@@ -36,55 +36,65 @@ For AI applications to interact with external services, they need access to exte
 ```
 The AI application receives this request, identifies the tool, executes it and sends results back to the LLM which then generates a response.
 
-( Read more about it @([link](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)))
+*Read more about [tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)*
 
 ### 2.3 Model Context Protocol (MCP)
 In the event of an AI application having to interact with multiple services such as Gmail, GitHub, local files etc, if every service exposes its capabilities differently, developers need to build and maintain separate integrations for each one.
 
 MCP addresses this problem. It is an open protocol that standardizes how AI applications connect to these external services aka it allows AI applications to discover and communicate with these externals tools without every service needing a completely different integration mechanism.
 
-( Read more about it @([link](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro)))
+*Read more about [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro)*
 
 ### 2.4 MCP Architecture
 In brief, there are three main components involved in an MCP connection:
 
-    1. MCP Host: the application that the user interacts with. Eg: AI assistant like Claude Code, Antigravity, Codex. 
+1. MCP Host: the application that the user interacts with. Eg: AI assistant like Claude Code, Antigravity, Codex. 
 
-    2. MCP Client: a component inside host that communicates with an MCP server. It handles MCP connection and protocol messages. One host can have multiple MCP clients, typically involving one client for each server connection.
+2. MCP Client: a component inside host that communicates with an MCP server. It handles MCP connection and protocol messages. One host can have multiple MCP clients, typically involving one client for each server connection.
 
-    3. MCP Server: the program that exposes capabilities to AI application using MCP. Eg: a Python MCP server might expose a search_file() tool.
+3. MCP Server: the program that exposes capabilities to AI application using MCP. Eg: a Python MCP server might expose a search_file() tool.
 
-( Read more about it @([link](https://modelcontextprotocol.io/specification/2026-07-28/architecture)))
+*Read more about [MCP architecture](https://modelcontextprotocol.io/specification/2026-07-28/architecture)*
 
 ### 2.5 MCP Tools, Resources and Prompts
 Tools, Resources and Prompts are three main kinds of capabilities exposed by an MCP.
-    1. Tools: functions that an AI app can ask the MCP server to execute. Eg: search_email(), search_files(), delete_note(), create_note() etc.
 
-    2. Resources: data or context provided to AI apps, such as contents of a note/ folder.
+1. Tools: functions that an AI app can ask the MCP server to execute. Eg: search_email(), search_files(), delete_note(), create_note() etc.
 
-    3. Prompts: reusable prompt templates exposed by an MCP server. An AI application receiving this prompt can use it as a starting or continual point of interaction. 
+2. Resources: data or context provided to AI apps, such as contents of a note/ folder.
 
-( Read more about it @([link](https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts)))
+3. Prompts: reusable prompt templates exposed by an MCP server. An AI application receiving this prompt can use it as a starting or continualpoint of interaction. 
+
+*Read more about [MCP tools, resources and prompts](https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts)*
 
 ### 2.6 Security vulnerabilities
 The following vulnerabilities are checked for in FoolProof:
-    1. Path Traversal (CWE-22): accessing files outside permitted directory. [link](https://cwe.mitre.org/data/definitions/22.html)
-    2. Command injection (CWE-78) : user input being interpreted as system command. Eg: reading sensitive files, modifying files and exeucting other unintended programs. [link](https://cwe.mitre.org/data/definitions/78.html)
-    3. SQL injection (CWE-89): user input alters intended purpose of query. [link](https://cwe.mitre.org/data/definitions/89.html)
-    4. Hard-coded secrets (CWE-798): API keys, Auth credentials, Database Passwords, Access Tokens are all secrets which shall not be accessed by unathorized entities. (Checked using source-code inspection in discovery stage and not using sandbox exploit test.) [link](https://cwe.mitre.org/data/definitions/798.html)
+
+1. Path Traversal (CWE-22): accessing files outside permitted directory. *Read more about [path traversal](https://cwe.mitre.org/data/definitions/22.html)*
+2. Command injection (CWE-78) : user input being interpreted as system command. Eg: reading sensitive files, modifying files and exeuctingother unintended programs. *Read more about [command injection](https://cwe.mitre.org/data/definitions/78.html)*
+3. SQL injection (CWE-89): user input alters intended purpose of query. *Read more about [SQL injection](https://cwe.mitre.org/data/definitions/89.html)*
+
+4. Hard-coded secrets (CWE-798): API keys, Auth credentials, Database Passwords, Access Tokens are all secrets which shall not be accessed by unathorized entities. (Checked using source-code inspection in discovery stage and not using sandbox exploit test.) *Read more about [hard-coded secrets](https://cwe.mitre.org/data/definitions/798.html)*
 
 ### 2.7 Sandboxing
 Sandbox is an isolated environment where a program can execute under specific restrictions. Instead of running the submitted MCP server on the user's machine, FoolProof runs it inside a Docker container with security restrictions and instructions. A container is an isolated environment that shares the host operating system's kernel.
 
 Securiy restrictions used in FoolProof:
-    1. Network isolation : submitted MCP server cannot make normal network connections to external systems. This prevents data leakage and thus, protects the confidentiality of data inside the sandbox.
-    2. Read-only filesystem : the submitted code cannot freely modify the filesystem. (except /tmp and a throwaway code copy)
-    3. Non-root user, no extra privileges : submitted server runs as an ordinary, restricted Linux user rather than root.
-    4. 512 MB memory, 128 processes : limit on how many resources container can consume.
-    5. Time limit (10 seconds per request) : prevents infinite loops, protects availability and progress of audit process.
-    6. No real keys, no foolproof.db : submitted code does not receive access to FoolProof's actual credentials or database.
-    7. Fresh container per test : one attack does not affect the other.
-    
+
+1. Network isolation : submitted MCP server cannot make normal network connections to external systems. This prevents data leakage and thus,protects the confidentiality of data inside the sandbox.
+
+2. Read-only filesystem : the submitted code cannot freely modify the filesystem. (except /tmp and a throwaway code copy)
+
+3. Non-root user, no extra privileges : submitted server runs as an ordinary, restricted Linux user rather than root.
+
+4. 512 MB memory, 128 processes : limit on how many resources container can consume.
+
+5. Time limit (10 seconds per request) : prevents infinite loops, protects availability and progress of audit process.
+
+6. No real keys, no foolproof.db : submitted code does not receive access to FoolProof's actual credentials or database.
+
+7. Fresh container per test : one attack does not affect the other.
+
 ## 3. Architecture
 ## 4. Database Design
 ## 5. Build Steps
