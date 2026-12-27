@@ -111,14 +111,14 @@ const projectsWithAssets = (await getCollection('projects'))
                 href={`/projects/${project.slug}`}
                 class="flex flex-1 flex-col p-4 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-terracotta md:p-5"
               >
-                <div class="aspect-[4/3] w-full overflow-hidden border border-hairline bg-paper-writing">
+                <div class="aspect-[1600/861] w-full overflow-hidden border border-hairline bg-paper-writing">
                   {project.hasImage && project.image ? (
                     <img
                       src={project.image}
                       alt={project.imageAlt ?? ''}
                       loading="lazy"
                       decoding="async"
-                      class="project-card-image h-full w-full object-cover grayscale group-hover:grayscale-0 group-focus-within:grayscale-0 group-active:grayscale-0"
+                      class="project-card-image block h-full w-full object-contain grayscale group-hover:grayscale-0 group-focus-within:grayscale-0 group-active:grayscale-0"
                     />
                   ) : (
                     <div
