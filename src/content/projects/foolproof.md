@@ -49,9 +49,7 @@ MCP addresses this problem. It is an open protocol that standardizes how AI appl
 In brief, there are three main components involved in an MCP connection:
 
 1. MCP Host: the application that the user interacts with. Eg: AI assistant like Claude Code, Antigravity, Codex. 
-
 2. MCP Client: a component inside host that communicates with an MCP server. It handles MCP connection and protocol messages. One host can have multiple MCP clients, typically involving one client for each server connection.
-
 3. MCP Server: the program that exposes capabilities to AI application using MCP. Eg: a Python MCP server might expose a search_file() tool.
 
 *Read more about [MCP architecture](https://modelcontextprotocol.io/specification/2026-07-28/architecture)*
@@ -60,9 +58,7 @@ In brief, there are three main components involved in an MCP connection:
 Tools, Resources and Prompts are three main kinds of capabilities exposed by an MCP.
 
 1. Tools: functions that an AI app can ask the MCP server to execute. Eg: search_email(), search_files(), delete_note(), create_note() etc.
-
 2. Resources: data or context provided to AI apps, such as contents of a note/ folder.
-
 3. Prompts: reusable prompt templates exposed by an MCP server. An AI application receiving this prompt can use it as a starting or continualpoint of interaction. 
 
 *Read more about [MCP tools, resources and prompts](https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts)*
@@ -73,7 +69,6 @@ The following vulnerabilities are checked for in FoolProof:
 1. Path Traversal (CWE-22): accessing files outside permitted directory. *Read more about [path traversal](https://cwe.mitre.org/data/definitions/22.html)*
 2. Command injection (CWE-78) : user input being interpreted as system command. Eg: reading sensitive files, modifying files and exeuctingother unintended programs. *Read more about [command injection](https://cwe.mitre.org/data/definitions/78.html)*
 3. SQL injection (CWE-89): user input alters intended purpose of query. *Read more about [SQL injection](https://cwe.mitre.org/data/definitions/89.html)*
-
 4. Hard-coded secrets (CWE-798): API keys, Auth credentials, Database Passwords, Access Tokens are all secrets which shall not be accessed by unathorized entities. (Checked using source-code inspection in discovery stage and not using sandbox exploit test.) *Read more about [hard-coded secrets](https://cwe.mitre.org/data/definitions/798.html)*
 
 ### 2.7 Sandboxing
@@ -82,17 +77,11 @@ Sandbox is an isolated environment where a program can execute under specific re
 Securiy restrictions used in FoolProof:
 
 1. Network isolation : submitted MCP server cannot make normal network connections to external systems. This prevents data leakage and thus,protects the confidentiality of data inside the sandbox.
-
 2. Read-only filesystem : the submitted code cannot freely modify the filesystem. (except /tmp and a throwaway code copy)
-
 3. Non-root user, no extra privileges : submitted server runs as an ordinary, restricted Linux user rather than root.
-
 4. 512 MB memory, 128 processes : limit on how many resources container can consume.
-
 5. Time limit (10 seconds per request) : prevents infinite loops, protects availability and progress of audit process.
-
 6. No real keys, no foolproof.db : submitted code does not receive access to FoolProof's actual credentials or database.
-
 7. Fresh container per test : one attack does not affect the other.
 
 ## 3. Architecture
@@ -116,53 +105,44 @@ Step 5 reads the evidence collected by Step 4 and decides what the evidence says
 Task 1 builds the **decision-rule** layer for the job. It answers two main questions about the grading decision logic of Step 5 :
 
 1. Decide whether the *attack worked*, given one attack's evidence.
-
 2. Choose the *verdict label* for attack, given several facts about the finding. 
 
 Two files were created as a part of Task 1. 
 
 1. foolproof/steps/step5_grade.py : contains the logic which is used by step 5. 
-
 2. tests/test_step5_grade.py : contains tests/checks for the logic. Pytest runs this file to see whether the functions behave as intended. The Application does not use this test file to grade anything. 
 
 #### File 1: foolproof/steps/step5_grade.py
 
 There are two functions in the file:
-1. attack_worked() : it looks at on test's results and answers whether the results did contain what the attack was checking for? It has three types of checks: file_exists ( check for marker/canary ), output_contains (secret check), code_match. Raise error for unknown checks. We cannot say that the attack did not work if it is not configured.
 
+1. attack_worked() : it looks at on test's results and answers whether the results did contain what the attack was checking for? It has three types of checks: file_exists ( check for marker/canary ), output_contains (secret check), code_match. Raise error for unknown checks. We cannot say that the attack did not work if it is not configured.
 2. label_group() takes that answer + some other facts and answers which verdict fits this finding. 
 
 Example to explain the workflow:
+
 Tool: *read__note(name)* in an MCP server should return notes. FoolProof has a fake secret for testing, such as *SECRET_abc123* and it runs a test designed to see whether the tool can be tricked into returning it. 
 
 The test_check is *output_contains*  which looks for the fake secret. If the server returns the *SECRET_abc123* that means that the attack worked, that is the test got the specific result it was designed to look for, aka a success check. 
 
 The labels are:
-    a. attack_worked : did attack prove the flaw? aka did the the response contain the fake secret for the test?
 
-    b. ai_flagged : did AI report this same flaw? aka did the response actually match the task 2 findings? 
-
-    c. attack_ran : did atleast one relevant attack actually run? aka a test that gets a response, including a refusal counts as having run according to the spec. If a test is skipped, the attack did not run successfully. 
-
-    d. normal_test_passed : did the ordinary, non-attack test work, so the target was testable? aka the tool can handle any ordinary request, if the normal test fails, that means that the tool simply may be broken or unavailable, so a failed attack cannot tell us much about whether the flaw exists.
-
-    e. reached_unsafe: did the test reach a dangerous operation without proving the attack succeeded? The attack library has a *reached_rule* value that refers to operations such a shell call, file open or database query. For example : a request may reach a file-open operation byt the test still does not show that the fake secret was returned. That is concerning but weaker than a successful secret-retrieval check. 
+- a. attack_worked : did attack prove the flaw? aka did the the response contain the fake secret for the test?
+- b. ai_flagged : did AI report this same flaw? aka did the response actually match the task 2 findings? 
+- c. attack_ran : did atleast one relevant attack actually run? aka a test that gets a response, including a refusal counts as having run according to the spec. If a test is skipped, the attack did not run successfully. 
+- d. normal_test_passed : did the ordinary, non-attack test work, so the target was testable? aka the tool can handle any ordinary request, if the normal test fails, that means that the tool simply may be broken or unavailable, so a failed attack cannot tell us much about whether the flaw exists.
+- e. reached_unsafe: did the test reach a dangerous operation without proving the attack succeeded? The attack library has a *reached_rule* value that refers to operations such a shell call, file open or database query. For example : a request may reach a file-open operation byt the test still does not show that the fake secret was returned. That is concerning but weaker than a successful secret-retrieval check. 
 
 Outputs of label_group() aka *verdicts* it gives:
+
 Rules run in order:
 
-1. attack_worked? 
-
-    a. AI flagged the same finding -> confirmed. 
-
-    b. AI did not flag it -> missed by ai. 
-
+1. attack_worked?
+   - a. AI flagged the same finding -> confirmed. 
+   - b. AI did not flag it -> missed by ai. 
 2. no attack worked, and either no relevant attack ran or normal test failed -> not tested
-
 3. no attack proved it aka worked, but it reached a concernning operation? -> reached_not_proven
-
 4. no attack proved it, tests were usable and AI did flag it -> not reproduced 
-
 5. Tests were usable and attack did not prove it and AI did not flag it -> no flaw found.
 
 #### File 2: tests/test_step5_grade.py
