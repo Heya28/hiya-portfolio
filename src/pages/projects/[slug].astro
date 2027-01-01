@@ -112,6 +112,132 @@ const hasBody = Boolean(entry.body?.trim());
               <CaseStudyContent />
             </div>
 
+            <script is:inline>
+              (() => {
+                const root = document.querySelector('.case-study-body');
+                if (!root || root.dataset.sectionsReady === 'true') return;
+
+                const headingPattern = /^H[2-6]$/;
+                const nodes = Array.from(root.childNodes);
+                const stack = [];
+
+                root.replaceChildren();
+
+                for (const node of nodes) {
+                  if (
+                    node.nodeType === Node.ELEMENT_NODE &&
+                    headingPattern.test(node.tagName)
+                  ) {
+                    const depth = Number(node.tagName.slice(1));
+                    while (
+                      stack.length &&
+                      stack[stack.length - 1].depth >= depth
+                    ) {
+                      stack.pop();
+                    }
+
+                    const details = document.createElement('details');
+                    details.className = 'case-study-section';
+
+                    const summary = document.createElement('summary');
+                    summary.className = 'case-study-summary';
+                    summary.append(node);
+                    details.append(summary);
+
+                    if (stack.length) {
+                      stack[stack.length - 1].details.append(details);
+                    } else {
+                      root.append(details);
+                    }
+
+                    stack.push({ depth, details });
+                  } else if (stack.length) {
+                    stack[stack.length - 1].details.append(node);
+                  } else {
+                    root.append(node);
+                  }
+                }
+
+                root.dataset.sectionsReady = 'true';
+
+                const reduceMotion = window.matchMedia(
+                  '(prefers-reduced-motion: reduce)',
+                );
+                const getHashId = () => {
+                  const hash = window.location.hash;
+                  return hash.length > 1 ? hash.slice(1) : '';
+                };
+                const decodeId = (rawId) => {
+                  try {
+                    return decodeURIComponent(rawId);
+                  } catch {
+                    return rawId;
+                  }
+                };
+                const openAncestors = (target) => {
+                  let details = target.closest('details');
+                  while (details) {
+                    details.open = true;
+                    const parent = details.parentElement;
+                    details = parent ? parent.closest('details') : null;
+                  }
+                };
+                const scrollToTarget = (target) => {
+                  requestAnimationFrame(() => {
+                    target.scrollIntoView({
+                      behavior: reduceMotion.matches ? 'auto' : 'smooth',
+                      block: 'start',
+                    });
+                  });
+                };
+                const revealId = (rawId, shouldScroll = true) => {
+                  if (!rawId) return false;
+                  const target = document.getElementById(decodeId(rawId));
+                  if (!target) return false;
+                  openAncestors(target);
+                  if (shouldScroll) scrollToTarget(target);
+                  return true;
+                };
+
+                const article = root.closest('article');
+                if (article) {
+                  article.addEventListener('click', (event) => {
+                    if (
+                      event.defaultPrevented ||
+                      event.button !== 0 ||
+                      event.metaKey ||
+                      event.ctrlKey ||
+                      event.shiftKey ||
+                      event.altKey
+                    ) {
+                      return;
+                    }
+                    const eventTarget = event.target;
+                    if (!(eventTarget instanceof Element)) return;
+                    const link = eventTarget.closest('a[href^="#"]');
+                    if (!link || !article.contains(link)) return;
+                    const href = link.getAttribute('href');
+                    if (!href || href.length < 2) return;
+                    const rawId = href.slice(1);
+                    if (!document.getElementById(decodeId(rawId))) return;
+                    event.preventDefault();
+                    window.history.pushState(null, '', href);
+                    revealId(rawId);
+                  });
+                }
+
+                const handleLocationChange = () => {
+                  const id = getHashId();
+                  if (id) revealId(id);
+                };
+                window.addEventListener('hashchange', handleLocationChange);
+                window.addEventListener('popstate', handleLocationChange);
+
+                const initialId = getHashId();
+                if (initialId) revealId(initialId);
+              })();
+            </script>
+
             <div class="mt-14 border-t border-hairline pt-8">
               <a href="/#projects" class={`${linkClass} font-sans text-sm`}>
                 {projectsUi.backLabel}
@@ -131,13 +257,72 @@ const hasBody = Boolean(entry.body?.trim());
     line-height: 1.68;
   }
 
-  .case-study-body :global(h2) {
+  .case-study-body > :global(.case-study-section) {
     margin-top: 2.75rem;
+  }
+
+  .case-study-body > :global(.case-study-section:first-child) {
+    margin-top: 0;
+  }
+
+  .case-study-body :global(.case-study-section .case-study-section) {
+    margin-top: 1.75rem;
+    border-left: 1px solid var(--color-hairline);
+    padding-left: 1rem;
+  }
+
+  .case-study-body :global(.case-study-summary) {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    list-style: none;
+    cursor: pointer;
+    color: var(--color-ink);
+    transition: color 180ms ease;
+  }
+
+  .case-study-body :global(.case-study-summary)::-webkit-details-marker {
+    display: none;
+  }
+
+  .case-study-body :global(.case-study-summary)::before {
+    flex: none;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    content: "";
+    transform: rotate(-45deg);
+    transition: transform 180ms ease;
+  }
+
+  .case-study-body :global(.case-study-section[open] > .case-study-summary)::before {
+    transform: rotate(45deg);
+  }
+
+  .case-study-body :global(.case-study-summary):hover {
+    color: var(--color-terracotta);
+  }
+
+  .case-study-body :global(.case-study-summary):focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 4px;
+  }
+
+  .case-study-body :global(h2),
+  .case-study-body :global(h3),
+  .case-study-body :global(h4),
+  .case-study-body :global(h5),
+  .case-study-body :global(h6) {
     scroll-margin-top: calc(var(--nav-h) + 1.5rem);
     color: var(--color-ink);
     font-family: var(--font-serif);
-    font-size: 1.5rem;
     font-weight: 400;
+  }
+
+  .case-study-body :global(h2) {
+    margin-top: 2.75rem;
+    font-size: 1.5rem;
     line-height: 1.2;
     letter-spacing: -0.015em;
   }
@@ -148,12 +333,41 @@ const hasBody = Boolean(entry.body?.trim());
 
   .case-study-body :global(h3) {
     margin-top: 1.75rem;
-    color: var(--color-ink);
-    font-family: var(--font-serif);
     font-size: 1.125rem;
-    font-weight: 400;
     line-height: 1.35;
     letter-spacing: -0.01em;
+  }
+
+  .case-study-body :global(h4) {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+  }
+
+  .case-study-body :global(h5),
+  .case-study-body :global(h6) {
+    margin-top: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .case-study-body :global(.case-study-summary h2),
+  .case-study-body :global(.case-study-summary h3),
+  .case-study-body :global(.case-study-summary h4),
+  .case-study-body :global(.case-study-summary h5),
+  .case-study-body :global(.case-study-summary h6) {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    color: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .case-study-body :global(.case-study-summary),
+    .case-study-body :global(.case-study-summary)::before {
+      transition: none;
+    }
   }
 
   .case-study-body :global(p),
