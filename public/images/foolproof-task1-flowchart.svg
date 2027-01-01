@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 736" role="img" aria-labelledby="title desc">
+  <title id="title">FoolProof Task 1 flowchart</title>
+  <desc id="desc">Step 3 planned tests feed the tests table, Step 4 run tests feeds the evidence table, and Step 2 AI findings feed the claims table. These tables and the attack library feed Task 1 success and label rules, which connect to Task 2 SQLite rules, the verdicts table, and the Step 6 report.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#8A8278" />
+    </marker>
+    <style>
+      text {
+        fill: #FAF7F2;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+      .node rect {
+        fill: #24221F;
+      }
+      .task rect {
+        fill: #4E6151;
+      }
+      .flow {
+        fill: none;
+        stroke: #8A8278;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .small {
+        font-size: 17px;
+      }
+    </style>
+  </defs>
+
+  <rect width="960" height="736" fill="#FAF7F2" />
+
+  <g class="node">
+    <rect x="36" y="24" width="204" height="72" rx="14" />
+    <rect x="264" y="24" width="204" height="72" rx="14" />
+    <rect x="492" y="24" width="204" height="72" rx="14" />
+    <rect x="720" y="24" width="204" height="72" rx="14" />
+  </g>
+  <g class="small" text-anchor="middle" dominant-baseline="middle">
+    <text x="138" y="49">Step 3: prepare</text>
+    <text x="138" y="71">planned tests</text>
+    <text x="366" y="60">Step 4: run tests</text>
+    <text x="594" y="49">Step 2: save</text>
+    <text x="594" y="71">AI findings</text>
+    <text x="822" y="60">attack library</text>
+  </g>
+
+  <g class="node">
+    <rect x="48" y="150" width="180" height="62" rx="14" />
+    <rect x="276" y="150" width="180" height="62" rx="14" />
+    <rect x="504" y="150" width="180" height="62" rx="14" />
+  </g>
+  <g text-anchor="middle" dominant-baseline="middle">
+    <text x="138" y="181">tests table</text>
+    <text x="366" y="181">evidence table</text>
+    <text x="594" y="181">claims table</text>
+  </g>
+
+  <g class="task">
+    <rect x="310" y="270" width="340" height="66" rx="14" />
+    <rect x="310" y="396" width="340" height="66" rx="14" />
+  </g>
+  <g text-anchor="middle" dominant-baseline="middle">
+    <text x="480" y="303">Task 1: success and label rules</text>
+    <text x="480" y="429">Task 2: connect rules to SQLite</text>
+  </g>
+
+  <g class="node">
+    <rect x="370" y="522" width="220" height="62" rx="14" />
+    <rect x="330" y="644" width="300" height="64" rx="14" />
+  </g>
+  <g text-anchor="middle" dominant-baseline="middle">
+    <text x="480" y="553">verdicts table</text>
+    <text x="480" y="676">Step 6: build report</text>
+  </g>
+
+  <g class="flow">
+    <path d="M138 96 V 147" marker-end="url(#arrow)" />
+    <path d="M366 96 V 147" marker-end="url(#arrow)" />
+    <path d="M594 96 V 147" marker-end="url(#arrow)" />
+
+    <path d="M138 212 V 232 Q138 240 146 240 H 372 Q380 240 380 248 V 267" marker-end="url(#arrow)" />
+    <path d="M366 212 V 228 Q366 236 374 236 H 432 Q440 236 440 244 V 267" marker-end="url(#arrow)" />
+    <path d="M594 212 V 228 Q594 236 586 236 H 528 Q520 236 520 244 V 267" marker-end="url(#arrow)" />
+    <path d="M822 96 V 238 Q822 246 814 246 H 588 Q580 246 580 254 V 267" marker-end="url(#arrow)" />
+
+    <path d="M480 336 V 393" marker-end="url(#arrow)" />
+    <path d="M480 462 V 519" marker-end="url(#arrow)" />
+    <path d="M480 584 V 641" marker-end="url(#arrow)" />
+  </g>
+</svg>

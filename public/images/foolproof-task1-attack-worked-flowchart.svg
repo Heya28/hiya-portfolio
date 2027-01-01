@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" role="img" aria-labelledby="title desc">
+  <title id="title">FoolProof attack_worked and label_group flowchart</title>
+  <desc id="desc">The attacks row, tests row, and evidence row feed attack_worked, which returns true or false for whether the attack check passed. That result, along with the matching AI claim, normal-test and run status, and dangerous-call evidence, feeds label_group to produce one verdict label.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#8A8278" />
+    </marker>
+    <style>
+      text {
+        fill: #FAF7F2;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+      .node rect {
+        fill: #24221F;
+      }
+      .task rect {
+        fill: #4E6151;
+      }
+      .flow {
+        fill: none;
+        stroke: #8A8278;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+  </defs>
+
+  <rect width="1000" height="480" fill="#FAF7F2" />
+
+  <g class="node">
+    <rect x="20" y="24" width="240" height="68" rx="14" />
+    <rect x="30" y="144" width="230" height="68" rx="14" />
+    <rect x="20" y="264" width="240" height="68" rx="14" />
+    <rect x="570" y="74" width="230" height="76" rx="14" />
+    <rect x="540" y="186" width="220" height="64" rx="14" />
+    <rect x="490" y="286" width="270" height="64" rx="14" />
+    <rect x="510" y="386" width="250" height="64" rx="14" />
+    <rect x="810" y="360" width="180" height="68" rx="14" />
+  </g>
+  <g class="task">
+    <rect x="310" y="78" width="160" height="68" rx="14" />
+    <rect x="820" y="190" width="160" height="68" rx="14" />
+  </g>
+
+  <g text-anchor="middle" dominant-baseline="middle">
+    <text x="140" y="48">attacks row: check_type</text>
+    <text x="140" y="68">and check_value</text>
+
+    <text x="145" y="168">tests row: this test's</text>
+    <text x="145" y="188">canary/secret</text>
+
+    <text x="140" y="288">evidence row: what</text>
+    <text x="140" y="308">Step 4 observed</text>
+
+    <text x="390" y="112">attack_worked</text>
+
+    <text x="685" y="102">True or False: did this</text>
+    <text x="685" y="124">attack check pass?</text>
+
+    <text x="650" y="218">matching AI claim</text>
+    <text x="625" y="318">normal-test and run status</text>
+    <text x="635" y="418">dangerous-call evidence</text>
+
+    <text x="900" y="224">label_group</text>
+    <text x="900" y="394">one verdict label</text>
+  </g>
+
+  <g class="flow">
+    <path d="M260 58 H 278 Q286 58 286 66 V 88 Q286 96 294 96 H 307" marker-end="url(#arrow)" />
+    <path d="M260 178 H 282 Q290 178 290 170 V 132 Q290 124 298 124 H 307" marker-end="url(#arrow)" />
+    <path d="M260 298 H 394 Q402 298 402 290 V 150" marker-end="url(#arrow)" />
+    <path d="M470 112 H 567" marker-end="url(#arrow)" />
+
+    <path d="M800 112 H 888 Q896 112 896 120 V 187" marker-end="url(#arrow)" />
+    <path d="M760 218 H 817" marker-end="url(#arrow)" />
+    <path d="M760 318 H 790 Q798 318 798 310 V 246 Q798 238 806 238 H 817" marker-end="url(#arrow)" />
+    <path d="M760 418 H 778 Q786 418 786 410 V 260 Q786 252 794 252 H 817" marker-end="url(#arrow)" />
+
+    <path d="M900 258 V 357" marker-end="url(#arrow)" />
+  </g>
+</svg>

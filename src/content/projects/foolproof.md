@@ -100,7 +100,75 @@ Securiy restrictions used in FoolProof:
 ## 5. Build Steps
 ## 6. Sandbox Engine
 ## 7. Design Decisions
-## 8. Security Considerations
-## 9. Testing and Results
-## 10. Engineering Learnings
-## 11. Technical Glossary
+## 8. Implementation (Steps 4 and 5)
+
+This project was made as a group effort by [Heya28](https://github.com/Heya28), [keeratkaurbhatia](https://github.com/keeratkaurbhatia), and [coffeecookey](https://github.com/coffeecookey).
+
+My work was limited to Steps 4 and 5. I divided my work into 4 tasks as follows:
+
+### Task 1
+
+![Flowchart showing Step 3 planned tests feeding the tests table, Step 4 run tests feeding the evidence table, Step 2 AI findings feeding the claims table, and those tables plus the attack library feeding Task 1 success and label rules, then Task 2 connecting rules to SQLite, verdicts table, and Step 6 build report.](/images/foolproof-task1-flowchart.svg)
+
+![Flowchart showing the attacks row, tests row, and evidence row feeding attack_worked, which returns whether the attack check passed. That result plus the matching AI claim, normal-test and run status, and dangerous-call evidence feed label_group to produce one verdict label.](/images/foolproof-task1-attack-worked-flowchart.svg)
+
+Step 5 reads the evidence collected by Step 4 and decides what the evidence says about AI's security review. 
+Task 1 builds the **decision-rule** layer for the job. It answers two main questions about the grading decision logic of Step 5 :
+
+1. Decide whether the *attack worked*, given one attack's evidence.
+
+2. Choose the *verdict label* for attack, given several facts about the finding. 
+
+Two files were created as a part of Task 1. 
+
+1. foolproof/steps/step5_grade.py : contains the logic which is used by step 5. 
+
+2. tests/test_step5_grade.py : contains tests/checks for the logic. Pytest runs this file to see whether the functions behave as intended. The Application does not use this test file to grade anything. 
+
+#### File 1: foolproof/steps/step5_grade.py
+
+There are two functions in the file:
+1. attack_worked() : it looks at on test's results and answers whether the results did contain what the attack was checking for? It has three types of checks: file_exists ( check for marker/canary ), output_contains (secret check), code_match. Raise error for unknown checks. We cannot say that the attack did not work if it is not configured.
+
+2. label_group() takes that answer + some other facts and answers which verdict fits this finding. 
+
+Example to explain the workflow:
+Tool: *read__note(name)* in an MCP server should return notes. FoolProof has a fake secret for testing, such as *SECRET_abc123* and it runs a test designed to see whether the tool can be tricked into returning it. 
+
+The test_check is *output_contains*  which looks for the fake secret. If the server returns the *SECRET_abc123* that means that the attack worked, that is the test got the specific result it was designed to look for, aka a success check. 
+
+The labels are:
+    a. attack_worked : did attack prove the flaw? aka did the the response contain the fake secret for the test?
+
+    b. ai_flagged : did AI report this same flaw? aka did the response actually match the task 2 findings? 
+
+    c. attack_ran : did atleast one relevant attack actually run? aka a test that gets a response, including a refusal counts as having run according to the spec. If a test is skipped, the attack did not run successfully. 
+
+    d. normal_test_passed : did the ordinary, non-attack test work, so the target was testable? aka the tool can handle any ordinary request, if the normal test fails, that means that the tool simply may be broken or unavailable, so a failed attack cannot tell us much about whether the flaw exists.
+
+    e. reached_unsafe: did the test reach a dangerous operation without proving the attack succeeded? The attack library has a *reached_rule* value that refers to operations such a shell call, file open or database query. For example : a request may reach a file-open operation byt the test still does not show that the fake secret was returned. That is concerning but weaker than a successful secret-retrieval check. 
+
+Outputs of label_group() aka *verdicts* it gives:
+Rules run in order:
+
+1. attack_worked? 
+
+    a. AI flagged the same finding -> confirmed. 
+
+    b. AI did not flag it -> missed by ai. 
+
+2. no attack worked, and either no relevant attack ran or normal test failed -> not tested
+
+3. no attack proved it aka worked, but it reached a concernning operation? -> reached_not_proven
+
+4. no attack proved it, tests were usable and AI did flag it -> not reproduced 
+
+5. Tests were usable and attack did not prove it and AI did not flag it -> no flaw found.
+
+#### File 2: tests/test_step5_grade.py
+This file is a set of examples for pytest. It does not run any attacks or access the datbase but rather calls the functions from step5_grade.py with made-up inputs and checks their answers.
+
+## 9. Security Considerations
+## 10. Testing and Results
+## 11. Engineering Learnings
+## 12. Technical Glossary

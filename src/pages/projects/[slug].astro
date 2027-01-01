@@ -378,6 +378,16 @@ const hasBody = Boolean(entry.body?.trim());
     margin-top: 0.95rem;
   }
 
+  .case-study-body :global(img) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin-top: 1.25rem;
+    border: 1px solid var(--color-hairline);
+    background-color: var(--color-paper);
+  }
+
   .case-study-body :global(ul) {
     list-style: disc;
     padding-left: 1.25rem;
